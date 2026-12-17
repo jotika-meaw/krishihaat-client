@@ -1,0 +1,127 @@
+/* ==========================================================================
+   KrishiHaat dark theme. In the app: next-themes puts .dark on <html>;
+   these values become the shadcn/ui .dark CSS variables.
+   ========================================================================== */
+.kh.dark {
+  --bg: #0c0a09;
+  --surface: #141211;
+  --muted-bg: #1c1917;
+  --border: #292524;
+  --border-2: #3d3734;
+  --fg: #fafaf9;
+  --fg-2: #d6d3d1;
+  --muted: #a8a29e;
+
+  --brand: #22c55e;
+  --brand-hover: #4ade80;
+  --brand-tint: rgba(34, 197, 94, 0.1);
+  --brand-tint-2: rgba(34, 197, 94, 0.2);
+  --on-brand: #04130a;
+  --focus: rgba(34, 197, 94, 0.35);
+  --danger: #ef4444;
+  --scrim: rgba(0, 0, 0, 0.6);
+
+  --st-open-bg: rgba(34,197,94,0.12);       --st-open: #4ade80;
+  --st-pending-bg: rgba(245,158,11,0.12);   --st-pending: #fbbf24;
+  --st-confirmed-bg: rgba(59,130,246,0.14); --st-confirmed: #93c5fd;
+  --st-dispatched-bg: rgba(6,182,212,0.12); --st-dispatched: #67e8f9;
+  --st-delivered-bg: rgba(34,197,94,0.22);  --st-delivered: #bbf7d0;
+  --st-cancelled-bg: rgba(239,68,68,0.13);  --st-cancelled: #fca5a5;
+  --st-refund-bg: rgba(249,115,22,0.13);    --st-refund: #fdba74;
+  --st-neutral-bg: #1c1917;                 --st-neutral: #d6d3d1;
+
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sh-2: 0 8px 24px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --float: 0 24px 48px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --paper: var(--muted-bg); --on-ink: var(--fg);
+  color-scheme: dark;
+}
+
+/* surfaces that were white */
+.kh.dark .btn-primary { color: var(--on-brand); }
+.kh.dark .btn-paper { background: #fafaf9; color: #0c0a09; }
+.kh.dark .btn-secondary, .kh.dark .btn-google { background: var(--muted-bg); }
+.kh.dark .btn-secondary:hover, .kh.dark .btn-google:hover { background: #262220; }
+.kh.dark .btn-danger { color: #fff; }
+.kh.dark .btn[disabled], .kh.dark .btn.is-disabled { color: #6b6460; }
+.kh.dark .input, .kh.dark .select, .kh.dark .textarea, .kh.dark .stepper { background-color: var(--surface); }
+.kh.dark .input::placeholder, .kh.dark .textarea::placeholder { color: #6b6460; }
+.kh.dark .select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8a29e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); }
+.kh.dark .seg button[aria-pressed="true"], .kh.dark .tabs button[aria-pressed="true"] { background: #2a2624; }
+.kh.dark .pager a[aria-current="page"] { background: var(--muted-bg); }
+.kh.dark .pager .off { color: #57514d; }
+.kh.dark .b-soldout { background: #fafaf9; color: #0c0a09; }
+.kh.dark .nav { background: rgba(12, 10, 9, 0.88); }
+.kh.dark .user-chip, .kh.dark .menu, .kh.dark .dialog, .kh.dark .toast, .kh.dark .sheet, .kh.dark .cmdk { background: var(--surface); }
+.kh.dark .toast.info .ico { background: var(--fg); color: var(--bg); }
+.kh.dark .banner { border-color: rgba(245,158,11,0.3); }
+.kh.dark .banner strong, .kh.dark .banner p { color: #fde68a; }
+.kh.dark .banner.info { border-color: rgba(34,197,94,0.3); }
+.kh.dark .banner.info strong, .kh.dark .banner.info p { color: #bbf7d0; }
+.kh.dark .sk::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent); }
+
+/* cards and photos */
+.kh.dark .bcard { background: var(--surface); }
+.kh.dark .bcard .ph .badge, .kh.dark .bcard .ph .date { background: rgba(12,10,9,0.82) !important; color: var(--fg); }
+.kh.dark .bcard .ph .badge.b-soldout { background: #fafaf9 !important; color: #0c0a09; }
+.kh.dark .bcard.is-soldout .ph img { filter: grayscale(1) brightness(0.6); }
+.kh.dark img { filter: brightness(0.92); }
+
+/* home */
+.kh.dark .hero2 .dots { background-image: radial-gradient(rgba(255,255,255,0.13) 1px, transparent 1.2px); }
+.kh.dark .shiny { background: var(--surface); }
+.kh.dark .shine { background-image: linear-gradient(110deg, var(--muted) 35%, #fff 50%, var(--muted) 65%); }
+.kh.dark .float-card { background: var(--surface); }
+.kh.dark .float-chip { background: rgba(12,10,9,0.85); }
+.kh.dark .mq-item { background: var(--surface); }
+.kh.dark .tile.t1 { background: #000; border-color: var(--border); color: #fff; }
+.kh.dark .tile.t1 .tile-chip { background: rgba(12,10,9,0.85); color: var(--fg); }
+.kh.dark .tile-ico, .kh.dark .tile-chip { background: var(--muted-bg); }
+.kh.dark .tile.t4 { border-color: rgba(34,197,94,0.25); }
+.kh.dark .cal { background: var(--surface); }
+.kh.dark .cal-months, .kh.dark .cal-foot { background: var(--bg); }
+.kh.dark .cal-months button[aria-pressed="true"] { color: var(--on-brand); }
+.kh.dark .cal-months button[aria-pressed="true"] small { color: rgba(4,19,10,0.7); }
+.kh.dark .cal-row .span, .kh.dark [style*="background:#bbf7d0"] { background: #166534 !important; }
+.kh.dark .cal-row .span.peak { background: var(--brand) !important; }
+.kh.dark .farmers2 { background: #141211; box-shadow: inset 0 0 0 1px var(--border); }
+.kh.dark .f-card { background: rgba(12,10,9,0.9); color: var(--fg); }
+.kh.dark .f-amt { color: var(--brand); }
+.kh.dark .f-lockup { --f-leaf: var(--surface); }
+.kh.dark .f-lockup svg { opacity: 0.22; }
+.kh.dark .f-lockup span { -webkit-text-stroke-color: rgba(34, 197, 94, 0.35); }
+.kh.dark .f-lockup b { color: rgba(34, 197, 94, 0.16); }
+.kh.dark .footer .social a, .kh.dark .f-news { background: var(--muted-bg); }
+.kh.dark .f-news .input { background: transparent; }
+.kh.dark .footer .credits { color: #6b6460; }
+
+/* pages */
+.kh.dark .chain-row:last-child { border-color: rgba(34,197,94,0.25); }
+.kh.dark .chain-steps span { background: var(--surface); }
+.kh.dark .chain-steps span.us { color: var(--on-brand); }
+.kh.dark .chain-steps .arr { background: none; color: #57514d; }
+.kh.dark .rec, .kh.dark .composer .box, .kh.dark .prompts button { background: var(--surface); }
+.kh.dark .receipt { background: var(--surface); }
+.kh.dark .state { background: var(--bg); }
+.kh.dark .ai-btn { border-color: rgba(34,197,94,0.3); color: #86efac; }
+.kh.dark .stat, .kh.dark .panel { background: var(--surface); }
+.kh.dark .tbl th { background: var(--bg); }
+.kh.dark .tbl tbody tr:hover td { background: #191716; }
+.kh.dark .side, .kh.dark .topbar { background: var(--bg); }
+.kh.dark .dash { background: #0f0d0c; }
+.kh.dark .mnav { background: var(--bg); }
+.kh.dark .ocard { background: var(--surface); }
+.kh.dark kbd { background: var(--muted-bg); }
+
+/* inline SVG art and charts: CSS wins over presentation attributes */
+.kh.dark svg [fill="#15803d"] { fill: #22c55e; }
+.kh.dark svg [stroke="#15803d"] { stroke: #22c55e; }
+.kh.dark svg [fill="#bbf7d0"] { fill: #166534; }
+.kh.dark svg [stroke="#bbf7d0"] { stroke: #166534; }
+.kh.dark svg [stroke="#f5f5f4"] { stroke: #292524; }
+.kh.dark svg [fill="#78716c"] { fill: #a8a29e; }
+.kh.dark svg [fill="#fafaf9"] { fill: #141211; }
+.kh.dark svg text[fill="#15803d"] { fill: #d6d3d1; }
+.kh.dark .logo svg rect { fill: #22c55e; }
+.kh.dark .logo svg path[fill="#fff"] { fill: #04130a; }
+.kh.dark .logo svg path[stroke="#fff"] { stroke: #04130a; }

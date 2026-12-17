@@ -116,7 +116,7 @@ function footer() {
         <div class="social"><a href="#" aria-label="KrishiHaat on X">${X_LOGO}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div></div></div>
     <div class="base"><span>© 2027 KrishiHaat. Farm-to-home harvest pre-orders.</span><nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund policy</a></nav><span class="pay">Payments by SSLCommerz · bKash · Nagad · Visa</span></div>
     <p class="credits">Photographs: Wikimedia Commons, Flickr and the WordPress Photo Directory (CC0, CC BY, CC BY-SA). Full credits in design/CREDITS.md.</p></div>
-  <div class="f-word" aria-hidden="true">KrishiHaat</div></footer>`;
+  <div class="f-lockup" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V13" stroke="var(--f-leaf)" stroke-width="2" stroke-linecap="round"/><path d="M16 18c-4.2 0-7-2.9-7-7.5 4.2 0 7 2.9 7 7.5Zm0-2.5c3.6 0 6-2.5 6-6.5-3.6 0-6 2.5-6 6.5Z" fill="var(--f-leaf)"/></svg><span>Krishi<b>Haat</b></span></div></footer>`;
 }
 
 /* ---------- public ---------- */

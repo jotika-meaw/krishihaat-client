@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A Figma-style design board of high-fidelity UI mockups for a farm-to-home harvest pre-order marketplace. Shows the public site, buyer, operator and admin dashboards at desktop, tablet and phone widths, plus design tokens, components and states, on a dark canvas with zoom controls.">
 <link rel="stylesheet" href="kh.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="dark.css">
 <style>
   html, body { margin: 0; height: 100%; background: #1f1f1d; color: #e8e6df; font: 14px/1.4 "Geist", system-ui, sans-serif; }
   .app { display: grid; grid-template-columns: 248px 1fr; grid-template-rows: 52px 1fr; height: 100vh; }
@@ -45,7 +46,7 @@
 <body>
 <div class="app">
   <div class="top"><b>KrishiHaat</b><span style="color:#a5a399">/ UI design v2, for approval</span><span class="sp"></span>
-    <span style="color:#a5a399">Zoom</span><button data-z="0.2">20%</button><button data-z="0.33" aria-pressed="true">33%</button><button data-z="0.5">50%</button><button data-z="1">100%</button></div>
+    <a href="#g-dark-foundations" style="color:#e8e6df;margin-right:12px">Jump to dark mode</a><span style="color:#a5a399">Zoom</span><button data-z="0.2">20%</button><button data-z="0.33" aria-pressed="true">33%</button><button data-z="0.5">50%</button><button data-z="1">100%</button></div>
   <nav class="layers" id="layers" aria-label="Pages"></nav>
   <main class="canvas" id="canvas"><div class="zoomer" id="zoomer"></div></main>
 </div>
@@ -71,9 +72,11 @@ const GROUPS = [
   ['shared2', 'Shared states (continued)', null, [F('404 not found', 1440, notFound()), F('Forbidden (wrong role)', 1440, forbidden()), F('Loading skeleton', 1440, loading()), F('Empty search result', 1440, batches({ empty: true }))]],
 ];
 const z = document.getElementById('zoomer'), layers = document.getElementById('layers');
+const DARK = GROUPS.filter(([id]) => id !== 'cover').map(([id, title, , frames], i) => ['dark-' + id, 'Dark · ' + title, i ? null : 'Every page again on the dark theme. In the app, next-themes switches it from the user menu or follows the system setting.', frames.map(f => ({ ...f, dark: true }))]);
+const LIGHT_COUNT = GROUPS.length; GROUPS.push(...DARK);
 z.innerHTML = GROUPS.map(([id, title, sub, frames]) => `<section class="group" id="g-${id}"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}<div class="row">${frames.map(f => f.raw ? `<div class="frame-wrap"><div class="frame-name"><b>${f.name}</b></div>${f.raw}</div>` :
-  `<div class="frame-wrap"><div class="frame-name"><b>${f.name}</b> · ${f.w}</div><div class="frame" style="width:${f.w}px;${f.h ? 'height:' + f.h + 'px' : ''}"><div class="kh" style="min-height:100%">${f.html}</div></div></div>`).join('')}</div></section>`).join('');
-layers.innerHTML = GROUPS.map(([id, title, , frames]) => `<h2>${title}</h2>${frames.map(f => `<a href="#g-${id}">${f.name}</a>`).join('')}`).join('');
+  `<div class="frame-wrap"><div class="frame-name"><b>${f.name}</b> · ${f.w}</div><div class="frame" style="width:${f.w}px;${f.h ? 'height:' + f.h + 'px' : ''}"><div class="kh${f.dark ? ' dark' : ''}" style="min-height:100%">${f.html}</div></div></div>`).join('')}</div></section>`).join('');
+layers.innerHTML = GROUPS.slice(0, LIGHT_COUNT).map(([id, title, , frames]) => `<h2>${title}</h2>${frames.map(f => `<a href="#g-${id}">${f.name}</a>`).join('')}`).join('') + `<h2>Dark mode</h2>${DARK.map(([id, title]) => `<a href="#g-${id}">${title.replace('Dark · ', '')}</a>`).join('')}`;
 const setZ = v => { z.style.zoom = v; document.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', b.dataset.z == v)); };
 document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => setZ(b.dataset.z)); setZ(0.33);
 
