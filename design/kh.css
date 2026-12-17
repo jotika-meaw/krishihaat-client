@@ -439,7 +439,7 @@
 /* 3. photo: full-bleed orchard photograph under the footer */
 .kh .ft-photo { color: #fff; overflow: hidden; background: #0c0a09; }
 .kh .ft-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.42) saturate(1.1); }
-.kh .ft-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,10,9,0.1), rgba(12,10,9,0.75)); }
+.kh .ft-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,10,9,0.4), rgba(12,10,9,0.15) 35%, rgba(12,10,9,0.78)); }
 .kh .ftp-in { position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 96px var(--margin) 0; }
 .kh .ftp-in h2 { font-weight: 650; font-size: 7cqi; line-height: 0.98; letter-spacing: -0.05em; }
 .kh .ftp-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; margin-top: 64px; }

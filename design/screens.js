@@ -104,7 +104,7 @@ function nav(active = 'Home', who = null) {
   return `<header class="nav">${logo()}<nav class="nav-links" aria-label="Main">${L.map(([l]) => `<a href="#" ${l === active ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
     <div class="nav-actions">${right}<button class="btn-icon btn menu-btn" aria-label="Open menu">${ic('menu', 'i-lg')}</button></div></header>`;
 }
-const FOOTER_STYLE = { v: 'card' }; let FT_ID = 0;
+const FOOTER_STYLE = { v: 'photo' }; let FT_ID = 0;
 function footer(v = FOOTER_STYLE.v) {
   const links = [['Explore', ['Harvest batches', 'Harvest assistant', 'How it works', 'Sell your harvest']], ['Categories', ['Fruit', 'Rice &amp; Grain', 'Fish', 'Honey &amp; Dairy', 'Vegetable']], ['Company', ['About', 'Contact', 'Privacy', 'Terms', 'Refund policy']]];
   const cols = links.map(([h, items]) => `<div><h4>${h}</h4><ul>${items.map(t => `<li><a href="#">${t}</a></li>`).join('')}</ul></div>`).join('');
