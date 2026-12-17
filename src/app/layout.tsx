@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Pre-order this season's harvest straight from verified farmer groups in Bangladesh. Pay securely now, delivered after harvest.",
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${geist.variable} ${hind.variable} h-full`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col">

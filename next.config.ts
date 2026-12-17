@@ -1,8 +1,6 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
   // Tailwind v4 runs as a Turbopack loader for every CSS file.
   turbopack: {
     root: __dirname,
@@ -14,10 +12,10 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    // Batch and crop images come from ImgBB, Google avatars, or this site's own /images (absolute URLs).
     remotePatterns: [
-      { protocol: "https", hostname: "i.ibb.co" },
-      { protocol: "https", hostname: "lh3.googleusercontent.com" },
-      { protocol: "https", hostname: "upload.wikimedia.org" },
+      { protocol: "https", hostname: "**" },
+      { protocol: "http", hostname: "localhost" },
     ],
   },
 }
