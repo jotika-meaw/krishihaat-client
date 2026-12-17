@@ -4,9 +4,9 @@
 
 KrishiHaat is a farm-to-home harvest pre-order platform for Bangladesh where verified farmer groups list an upcoming harvest and city buyers pre-order it by the kilo before it is picked. Buyers pay in advance with SSLCommerz, operators manage their batches and fulfilment from their dashboard, and an admin manages crops, verifies operators and monitors all transactions.
 
-Live site: https://krishihaat-client.vercel.app (deployment pending)
+Live site: https://krishihaat-client-chi.vercel.app
 
-API: https://krishihaat-server.vercel.app (deployment pending) · repository `krishihaat-server`
+API: https://krishihaat-server-jade.vercel.app · repository `krishihaat-server`
 
 This repository is the Next.js frontend. The Express API lives in the separate `krishihaat-server` repository.
 
