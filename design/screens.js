@@ -104,18 +104,25 @@ function nav(active = 'Home', who = null) {
   return `<header class="nav">${logo()}<nav class="nav-links" aria-label="Main">${L.map(([l]) => `<a href="#" ${l === active ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
     <div class="nav-actions">${right}<button class="btn-icon btn menu-btn" aria-label="Open menu">${ic('menu', 'i-lg')}</button></div></header>`;
 }
-function footer() {
-  const col = (h, items) => `<div><h4>${h}</h4><ul>${items.map(t => `<li><a href="#">${t}</a></li>`).join('')}</ul></div>`;
-  return `<footer class="footer"><div class="f-inner">
-    <div class="f-top"><div class="f-brand">${logo()}<p class="tag">Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>
-        <div class="f-trust"><span>${ic('shield', 'i-sm')} Verified farmer groups</span><span>${ic('lock', 'i-sm')} SSLCommerz secured</span></div>
-        <div class="social"><a href="#" aria-label="KrishiHaat on X">${X_LOGO}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div></div>
-      <div class="f-cols">${col('Explore', ['Harvest batches', 'Harvest assistant', 'How it works', 'Sell your harvest'])}
-      ${col('Categories', ['Fruit', 'Rice &amp; Grain', 'Fish', 'Honey &amp; Dairy', 'Vegetable'])}
-      <div><h4>Contact</h4><ul class="f-contact"><li>hello@krishihaat.com.bd</li><li>+880 1711-000000</li><li>Dhanmondi, Dhaka 1205</li></ul></div></div></div>
-    <div class="base"><span>© 2027 KrishiHaat</span><nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund policy</a></nav><span class="pay">Payments by SSLCommerz · bKash · Nagad · Visa</span></div></div>
-  <div class="f-flicker" aria-hidden="true"><canvas data-flicker="KrishiHaat"></canvas></div>
-  <p class="credits">Photographs: Wikimedia Commons, Flickr and the WordPress Photo Directory (CC0, CC BY, CC BY-SA). Full credits in design/CREDITS.md.</p></footer>`;
+const FOOTER_STYLE = { v: 'card' }; let FT_ID = 0;
+function footer(v = FOOTER_STYLE.v) {
+  const links = [['Explore', ['Harvest batches', 'Harvest assistant', 'How it works', 'Sell your harvest']], ['Categories', ['Fruit', 'Rice &amp; Grain', 'Fish', 'Honey &amp; Dairy', 'Vegetable']], ['Company', ['About', 'Contact', 'Privacy', 'Terms', 'Refund policy']]];
+  const cols = links.map(([h, items]) => `<div><h4>${h}</h4><ul>${items.map(t => `<li><a href="#">${t}</a></li>`).join('')}</ul></div>`).join('');
+  const social = `<div class="social"><a href="#" aria-label="KrishiHaat on X">${X_LOGO}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div>`;
+  const credits = `<p class="credits">Photographs: Wikimedia Commons, Flickr and the WordPress Photo Directory (CC0, CC BY, CC BY-SA). Full credits in design/CREDITS.md.</p>`;
+  if (v === 'card') return `<footer class="ft ft-card"><div class="ftc-panel">
+      <div class="ftc-top"><div class="ftc-cta"><h2>Get the next harvest first</h2><p>One email when a crop you follow opens for pre-order. No spam.</p>
+        <form class="ftc-news"><label class="vh" for="ftn">Email</label><input id="ftn" placeholder="you@example.com"><button type="button">Notify me ${ic('arrow', 'i-sm')}</button></form></div>
+        <div class="ftc-cols">${cols}</div></div>
+      <div class="ftc-base">${logo()}<span>© 2027 KrishiHaat · Payments by SSLCommerz</span>${social}</div></div>${credits}</footer>`;
+  const gid = 'ftsg' + (++FT_ID);
+  if (v === 'spot') return `<footer class="ft ft-spot"><div class="fts-in"><div class="fts-top"><div class="fts-brand">${logo()}<p>Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>${social}</div><div class="fts-cols">${cols}</div></div>
+      <svg class="fts-word" viewBox="0 0 1000 170" aria-hidden="true" onmousemove="const r=this.getBoundingClientRect(),g=this.querySelector('radialGradient');g.setAttribute('cx',((event.clientX-r.left)/r.width*100)+'%');g.setAttribute('cy',((event.clientY-r.top)/r.height*100)+'%')"><defs><radialGradient id="${gid}" cx="62%" cy="45%" r="38%"><stop offset="0" stop-color="#4ade80"/><stop offset=".45" stop-color="#22c55e"/><stop offset="1" stop-color="rgba(255,255,255,0.14)"/></radialGradient></defs><text x="500" y="138" text-anchor="middle" textLength="980" lengthAdjust="spacingAndGlyphs" stroke="url(#${gid})">KrishiHaat</text></svg>
+      <div class="fts-base"><span>© 2027 KrishiHaat</span><nav aria-label="Legal"><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Refund policy</a></nav><span>Payments by SSLCommerz · bKash · Nagad · Visa</span></div></div>${credits}</footer>`;
+  return `<footer class="ft ft-photo"><img src="${IMG.orchard}" alt=""><div class="ftp-in">
+      <h2>From the field<br>to your door.</h2>
+      <div class="ftp-row"><div class="ftp-brand">${logo()}<p>Verified farmer groups across 64 districts. Paid before picking, delivered after.</p><a class="btn btn-paper" href="#">Browse harvests ${ic('arrow', 'i-sm')}</a></div><div class="ftp-cols">${cols}</div></div>
+      <div class="ftp-base"><span>© 2027 KrishiHaat</span>${social}<span>Payments by SSLCommerz · bKash · Nagad · Visa</span></div></div>${credits}</footer>`;
 }
 
 /* Magic UI FlickeringGrid with text mask (vanilla port for the mockups) */

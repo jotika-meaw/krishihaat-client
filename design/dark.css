@@ -122,3 +122,8 @@
 .kh.dark .logo svg path[fill="#fff"] { fill: #04130a; }
 .kh.dark .logo svg path[stroke="#fff"] { stroke: #04130a; }
 .kh.dark .f-trust span { background: var(--muted-bg); }
+.kh.dark .ftc-panel { background: #14532d; }
+.kh.dark .ftc-base .logo svg path[fill="#fff"] { fill: #14532d; }
+.kh.dark .ftc-base .logo svg rect { fill: #fff; }
+.kh.dark .ftc-news button { color: #14532d; }
+.kh.dark .ft-spot { background: #000; box-shadow: inset 0 1px 0 #1c1917; }
