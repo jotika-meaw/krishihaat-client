@@ -118,6 +118,11 @@
 .kh.dark svg [fill="#78716c"] { fill: #a8a29e; }
 .kh.dark svg [fill="#fafaf9"] { fill: #141211; }
 .kh.dark svg text[fill="#15803d"] { fill: #d6d3d1; }
-.kh.dark :is(.logo, .f-lockup) svg rect { fill: #22c55e; }
-.kh.dark :is(.logo, .f-lockup) svg path[fill="#fff"] { fill: #04130a; }
-.kh.dark :is(.logo, .f-lockup) svg path[stroke="#fff"] { stroke: #04130a; }
+.kh.dark :is(.logo, .f-stack) svg rect { fill: #22c55e; }
+.kh.dark :is(.logo, .f-stack) svg path[fill="#fff"] { fill: #04130a; }
+.kh.dark :is(.logo, .f-stack) svg path[stroke="#fff"] { stroke: #04130a; }
+.kh.dark .f-band { background: #14532d; }
+.kh.dark .f-band-in > svg rect { fill: #4ade80; }
+.kh.dark .f-band-in > svg path[fill="#fff"] { fill: #052e16; }
+.kh.dark .f-band-in > svg path[stroke="#fff"] { stroke: #052e16; }
+.kh.dark .f-edge span { color: #166534; }

@@ -337,9 +337,25 @@
 .kh .footer .base nav a:hover { color: var(--fg); }
 .kh .footer .base .pay { margin-left: auto; }
 .kh .footer .credits { margin-top: 8px; font-size: 12px; color: #a8a29e; }
-.kh .f-lockup { max-width: var(--maxw); margin-left: auto; margin-right: auto; display: flex; align-items: center; justify-content: center; gap: 2.4cqi; padding: 56px 0 64px; margin-top: 48px; border-top: 1px solid var(--border); user-select: none; }
-.kh .f-lockup svg { width: 10.5cqi; height: 10.5cqi; flex: none; }
-.kh .f-lockup span { font-weight: 650; font-size: 12.5cqi; line-height: 1; letter-spacing: -0.05em; color: var(--fg); white-space: nowrap; transform: translateY(-0.04em); }
+/* footer logo, option 1 (default): green band, mid-size lockup with Bangla name */
+.kh .f-band { margin-top: 48px; background: var(--brand); color: #fff; }
+.kh .f-band-in { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: 36px 0; }
+.kh .f-band-in > svg { width: 64px; height: 64px; }
+.kh .f-band-in > svg rect { fill: #fff; }
+.kh .f-band-in > svg path[fill="#fff"] { fill: var(--brand); }
+.kh .f-band-in > svg path[stroke="#fff"] { stroke: var(--brand); }
+.kh .f-band .w { display: block; font-weight: 650; font-size: 44px; line-height: 1; letter-spacing: -0.045em; }
+.kh .f-band .t { display: block; margin-top: 8px; font-size: 15px; color: rgba(255,255,255,0.78); }
+.kh .footer:has(.f-band) { padding-bottom: 0; }
+.kh .footer:has(.f-band) .f-band { margin-left: calc(var(--margin) * -1); margin-right: calc(var(--margin) * -1); padding: 0 var(--margin); }
+/* option 2: small centred stack */
+.kh .f-stack { max-width: var(--maxw); margin-left: auto; margin-right: auto; display: grid; justify-items: center; gap: 10px; padding: 48px 0 56px; margin-top: 48px; border-top: 1px solid var(--border); }
+.kh .f-stack svg { width: 48px; height: 48px; }
+.kh .f-stack .w { font-weight: 650; font-size: 28px; letter-spacing: -0.04em; line-height: 1; }
+.kh .f-stack .t { font-size: 14px; color: var(--muted); }
+/* option 3: oversized lowercase wordmark cropped by the page edge */
+.kh .f-edge { height: 12.5cqi; overflow: hidden; margin-top: 48px; display: flex; justify-content: center; user-select: none; }
+.kh .f-edge span { font-weight: 750; font-size: 21cqi; line-height: 0.82; letter-spacing: -0.07em; color: var(--brand); white-space: nowrap; }
 
 /* ---------------------------------------------------------------------------
    Container breakpoints
@@ -362,6 +378,11 @@
   .kh .topbar, .kh .content { padding-left: 24px; padding-right: 24px; }
 }
 @container (max-width: 560px) {
+  .kh .f-band-in { grid-template-columns: auto 1fr; padding: 28px 0; }
+  .kh .f-band-in .btn { grid-column: 1 / -1; }
+  .kh .f-band-in > svg { width: 48px; height: 48px; }
+  .kh .f-band .w { font-size: 30px; }
+  .kh .f-band .t { font-size: 13px; }
   .kh { --margin: 16px; --t-display: 34px; --t-head: 26px; --t-lead: 16px; }
   .kh .card-grid { grid-template-columns: 1fr; gap: 16px; }
   .kh .nav { height: 58px; }

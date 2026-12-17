@@ -104,7 +104,7 @@ function nav(active = 'Home', who = null) {
   return `<header class="nav">${logo()}<nav class="nav-links" aria-label="Main">${L.map(([l]) => `<a href="#" ${l === active ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
     <div class="nav-actions">${right}<button class="btn-icon btn menu-btn" aria-label="Open menu">${ic('menu', 'i-lg')}</button></div></header>`;
 }
-function footer() {
+function footer(v = 'band') {
   const col = (h, items) => `<div><h4>${h}</h4><ul>${items.map(t => `<li><a href="#">${t}</a></li>`).join('')}</ul></div>`;
   return `<footer class="footer"><div class="f-inner">
     <div class="f-top"><div class="f-brand"><h4>Get harvest alerts</h4><p class="tag">Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>
@@ -116,7 +116,11 @@ function footer() {
         <div class="social"><a href="#" aria-label="KrishiHaat on X">${X_LOGO}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div></div></div>
     <div class="base"><span>© 2027 KrishiHaat. Farm-to-home harvest pre-orders.</span><nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund policy</a></nav><span class="pay">Payments by SSLCommerz · bKash · Nagad · Visa</span></div>
     <p class="credits">Photographs: Wikimedia Commons, Flickr and the WordPress Photo Directory (CC0, CC BY, CC BY-SA). Full credits in design/CREDITS.md.</p></div>
-  <div class="f-lockup" aria-hidden="true">${MARK}<span>KrishiHaat</span></div></footer>`;
+  ${{
+    band: `<div class="f-band"><div class="f-band-in">${MARK}<div><span class="w">KrishiHaat</span><span class="t">কৃষিহাট · from the field to your door</span></div><a class="btn btn-paper" href="#">Browse harvests ${ic('arrow', 'i-sm')}</a></div></div>`,
+    stack: `<div class="f-stack" aria-hidden="true">${MARK}<span class="w">KrishiHaat</span><span class="t">কৃষিহাট</span></div>`,
+    edge: `<div class="f-edge" aria-hidden="true"><span>krishihaat</span></div>`,
+  }[v]}</footer>`;
 }
 
 /* ---------- public ---------- */
