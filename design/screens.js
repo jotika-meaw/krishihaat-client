@@ -104,23 +104,47 @@ function nav(active = 'Home', who = null) {
   return `<header class="nav">${logo()}<nav class="nav-links" aria-label="Main">${L.map(([l]) => `<a href="#" ${l === active ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
     <div class="nav-actions">${right}<button class="btn-icon btn menu-btn" aria-label="Open menu">${ic('menu', 'i-lg')}</button></div></header>`;
 }
-function footer(v = 'band') {
+function footer() {
   const col = (h, items) => `<div><h4>${h}</h4><ul>${items.map(t => `<li><a href="#">${t}</a></li>`).join('')}</ul></div>`;
   return `<footer class="footer"><div class="f-inner">
-    <div class="f-top"><div class="f-brand"><h4>Get harvest alerts</h4><p class="tag">Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>
-        <form class="f-news" aria-label="Harvest alerts"><label class="vh" for="fn">Email for harvest alerts</label><input id="fn" class="input" placeholder="Email for harvest alerts"><button class="btn btn-primary" type="button">Notify me</button></form>
-        <span class="hint">One email when a crop you follow opens. No spam.</span></div>
-      ${col('Explore', ['Harvest batches', 'Harvest assistant', 'How it works', 'Sell your harvest'])}
+    <div class="f-top"><div class="f-brand">${logo()}<p class="tag">Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>
+        <div class="f-trust"><span>${ic('shield', 'i-sm')} Verified farmer groups</span><span>${ic('lock', 'i-sm')} SSLCommerz secured</span></div>
+        <div class="social"><a href="#" aria-label="KrishiHaat on X">${X_LOGO}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div></div>
+      <div class="f-cols">${col('Explore', ['Harvest batches', 'Harvest assistant', 'How it works', 'Sell your harvest'])}
       ${col('Categories', ['Fruit', 'Rice &amp; Grain', 'Fish', 'Honey &amp; Dairy', 'Vegetable'])}
-      <div><h4>Contact</h4><ul class="f-contact"><li>${ic('mail', 'i-sm')}hello@krishihaat.com.bd</li><li>${ic('phone', 'i-sm')}+880 1711-000000</li><li>${ic('pin', 'i-sm')}House 12, Road 5, Dhanmondi, Dhaka 1205</li></ul>
-        <div class="social"><a href="#" aria-label="KrishiHaat on X">${X_LOGO}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div></div></div>
-    <div class="base"><span>© 2027 KrishiHaat. Farm-to-home harvest pre-orders.</span><nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund policy</a></nav><span class="pay">Payments by SSLCommerz · bKash · Nagad · Visa</span></div>
-    <p class="credits">Photographs: Wikimedia Commons, Flickr and the WordPress Photo Directory (CC0, CC BY, CC BY-SA). Full credits in design/CREDITS.md.</p></div>
-  ${{
-    band: `<div class="f-band"><div class="f-band-in">${MARK}<div><span class="w">KrishiHaat</span><span class="t">কৃষিহাট · from the field to your door</span></div><a class="btn btn-paper" href="#">Browse harvests ${ic('arrow', 'i-sm')}</a></div></div>`,
-    stack: `<div class="f-stack" aria-hidden="true">${MARK}<span class="w">KrishiHaat</span><span class="t">কৃষিহাট</span></div>`,
-    edge: `<div class="f-edge" aria-hidden="true"><span>krishihaat</span></div>`,
-  }[v]}</footer>`;
+      <div><h4>Contact</h4><ul class="f-contact"><li>hello@krishihaat.com.bd</li><li>+880 1711-000000</li><li>Dhanmondi, Dhaka 1205</li></ul></div></div></div>
+    <div class="base"><span>© 2027 KrishiHaat</span><nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund policy</a></nav><span class="pay">Payments by SSLCommerz · bKash · Nagad · Visa</span></div></div>
+  <div class="f-flicker" aria-hidden="true"><canvas data-flicker="KrishiHaat"></canvas></div>
+  <p class="credits">Photographs: Wikimedia Commons, Flickr and the WordPress Photo Directory (CC0, CC BY, CC BY-SA). Full credits in design/CREDITS.md.</p></footer>`;
+}
+
+/* Magic UI FlickeringGrid with text mask (vanilla port for the mockups) */
+function khFlicker(root = document) {
+  const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.querySelectorAll('canvas[data-flicker]').forEach(cv => {
+    if (cv.dataset.on) return; cv.dataset.on = 1;
+    const box = cv.parentElement, ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const css = getComputedStyle(box), color = css.getPropertyValue('--flk').trim() || '#15803d';
+    const sq = W < 600 ? 2 : 3, gap = W < 600 ? 2 : 3, step = sq + gap, cols = Math.ceil(W / step), rows = Math.ceil(H / step);
+    const m = document.createElement('canvas'); m.width = W; m.height = H; const mc = m.getContext('2d');
+    let fs = W * 0.2; mc.font = `700 ${fs}px Geist, system-ui, sans-serif`;
+    const tw = mc.measureText(cv.dataset.flicker).width; fs = fs * Math.min(1, (W * 0.92) / tw); fs = Math.min(fs, H * 1.15);
+    mc.font = `700 ${fs}px Geist, system-ui, sans-serif`; mc.textAlign = 'center'; mc.textBaseline = 'middle'; mc.fillStyle = '#000';
+    if (mc.letterSpacing !== undefined) mc.letterSpacing = `${-fs * 0.05}px`;
+    mc.fillText(cv.dataset.flicker, W / 2, H * 0.55);
+    const md = mc.getImageData(0, 0, W, H).data, inText = new Uint8Array(cols * rows), op = new Float32Array(cols * rows);
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const px = Math.min(W - 1, Math.floor(x * step + sq / 2)), py = Math.min(H - 1, Math.floor(y * step + sq / 2)); inText[y * cols + x] = md[(py * W + px) * 4 + 3] > 128 ? 1 : 0; }
+    const seed = i => inText[i] ? 0.55 + Math.random() * 0.45 : Math.random() * 0.14;
+    for (let i = 0; i < op.length; i++) op[i] = seed(i);
+    const draw = () => { ctx.clearRect(0, 0, cv.width, cv.height); ctx.fillStyle = color;
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const i = y * cols + x; ctx.globalAlpha = op[i]; ctx.fillRect(x * step * dpr, y * step * dpr, sq * dpr, sq * dpr); } ctx.globalAlpha = 1; };
+    draw(); if (reduce) return;
+    let vis = true; if (typeof IntersectionObserver !== 'undefined') new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(cv);
+    let last = 0; const tick = t => { if (!cv.isConnected) return; if (vis && t - last > 90 && !document.hidden) { last = t; for (let i = 0; i < op.length; i++) if (Math.random() < 0.06) op[i] = seed(i); draw(); } requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
 }
 
 /* ---------- public ---------- */

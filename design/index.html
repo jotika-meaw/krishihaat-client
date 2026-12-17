@@ -62,7 +62,6 @@ const GROUPS = [
   ]],
   ['foundations', 'Foundations', 'Tokens that become the Tailwind theme.', [F('Colour, type, space', 1440, foundations()), F('Components and states', 1440, components()), F('Library map', 1440, libraryMap())]],
   ['public', 'Public site · desktop 1440', 'Navbar + page + footer. The navbar is sticky and marks the active route.', [F('Home', 1440, home()), F('Harvest batches', 1440, batches()), F('Batch details', 1440, detail()), F('Batch details · pre-order form', 1440, detail('order')), F('Search · ⌘K command palette (cmdk)', 1440, cmdkPalette())]],
-  ['footer-logo', 'Footer logo · three options', 'Option 1 is used on every page. Pick one and it goes everywhere.', [F('Option 1 · green band, mid-size, Bangla name (default)', 1440, footer('band')), F('Option 2 · small centred stack', 1440, footer('stack')), F('Option 3 · oversized wordmark cropped by the page edge', 1440, footer('edge'))]],
   ['public2', 'Public site · desktop 1440 (continued)', null, [F('About and how it works', 1440, about()), F('Login (wrong password)', 1440, auth('login')), F('Register (farmer group)', 1440, auth('register')), F('Harvest assistant (Gemini)', 1440, assistant())]],
   ['tablet', 'Tablet · 768', 'Same components; the grid drops to two cards and the hero stacks.', [F('Home', 768, home()), F('Harvest batches', 768, batches()), F('Batch details', 768, detail()), F('Buyer · my orders', 768, userOrders())]],
   ['mobile', 'Phone · 390', 'One card per row, hamburger menu, filters and pre-order in bottom sheets.', [F('Home', 390, home()), F('Menu open', 390, mobileMenu(), 844), F('Batches', 390, batches()), F('Filters sheet', 390, mobileFilters(), 844), F('Batch details', 390, detail()), F('Pre-order sheet', 390, mobileOrderSheet(), 844), F('Buyer · my orders (cards)', 390, userOrders()), F('Admin overview', 390, adminOverview())]],
@@ -77,6 +76,7 @@ const DARK = GROUPS.filter(([id]) => id !== 'cover').map(([id, title, , frames],
 const LIGHT_COUNT = GROUPS.length; GROUPS.push(...DARK);
 z.innerHTML = GROUPS.map(([id, title, sub, frames]) => `<section class="group" id="g-${id}"><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}<div class="row">${frames.map(f => f.raw ? `<div class="frame-wrap"><div class="frame-name"><b>${f.name}</b></div>${f.raw}</div>` :
   `<div class="frame-wrap"><div class="frame-name"><b>${f.name}</b> · ${f.w}</div><div class="frame" style="width:${f.w}px;${f.h ? 'height:' + f.h + 'px' : ''}"><div class="kh${f.dark ? ' dark' : ''}" style="min-height:100%">${f.html}</div></div></div>`).join('')}</div></section>`).join('');
+document.fonts.ready.then(() => khFlicker(document));
 layers.innerHTML = GROUPS.slice(0, LIGHT_COUNT).map(([id, title, , frames]) => `<h2>${title}</h2>${frames.map(f => `<a href="#g-${id}">${f.name}</a>`).join('')}`).join('') + `<h2>Dark mode</h2>${DARK.map(([id, title]) => `<a href="#g-${id}">${title.replace('Dark · ', '')}</a>`).join('')}`;
 const setZ = v => { z.style.zoom = v; document.querySelectorAll('[data-z]').forEach(b => b.setAttribute('aria-pressed', b.dataset.z == v)); };
 document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => setZ(b.dataset.z)); setZ(0.33);
