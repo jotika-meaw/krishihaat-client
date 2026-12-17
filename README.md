@@ -4,11 +4,14 @@
 
 KrishiHaat is a farm-to-home harvest pre-order platform for Bangladesh where verified farmer groups list an upcoming harvest and city buyers pre-order it by the kilo before it is picked. Buyers pay in advance with SSLCommerz, operators manage their batches and fulfilment from their dashboard, and an admin manages crops, verifies operators and monitors all transactions.
 
-Live site: https://krishihaat-client-chi.vercel.app
+| | Link |
+| --- | --- |
+| Live site | https://krishihaat-client-chi.vercel.app |
+| Live API | https://krishihaat-server-jade.vercel.app |
+| Client repository (this one) | https://github.com/jotika-meaw/krishihaat-client |
+| Server repository | https://github.com/jotika-meaw/krishihaat-server |
 
-API: https://krishihaat-server-jade.vercel.app · repository `krishihaat-server`
-
-This repository is the Next.js frontend. The Express API lives in the separate `krishihaat-server` repository.
+This repository is the Next.js frontend. The Express API lives in the separate [krishihaat-server](https://github.com/jotika-meaw/krishihaat-server) repository.
 
 ## Key features
 
@@ -32,6 +35,8 @@ Created by `npm run seed` in the `krishihaat-server` repository.
 | Operator (waiting for verification) | operator3@krishihaat.com | Operator@123 |
 | Buyer | user@krishihaat.com | User@1234 |
 | Buyer | user2@krishihaat.com | User@1234 |
+
+Test payment: the API supports SSLCommerz (sandbox) and Stripe (test mode), chosen with `PAYMENT_PROVIDER`. With Stripe, pay with card `4242 4242 4242 4242`, any future expiry date and any 3-digit CVC. With SSLCommerz, use its sandbox test cards or mobile banking test numbers.
 
 ## Assignment challenges
 
