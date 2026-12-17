@@ -105,15 +105,18 @@ function nav(active = 'Home', who = null) {
     <div class="nav-actions">${right}<button class="btn-icon btn menu-btn" aria-label="Open menu">${ic('menu', 'i-lg')}</button></div></header>`;
 }
 function footer() {
-  return `<footer class="footer"><div class="top">
-    <div>${logo()}<p class="tag">Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>
-      <div class="social"><a href="#" aria-label="KrishiHaat on X">${X_LOGO}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div></div>
-    <div><h4>Explore</h4><ul><li><a href="#">Harvest batches</a></li><li><a href="#">Harvest assistant</a></li><li><a href="#">How it works</a></li><li><a href="#">Sell your harvest</a></li></ul></div>
-    <div><h4>Categories</h4><ul><li>Fruit</li><li>Vegetable</li><li>Rice &amp; Grain</li><li>Fish</li><li>Honey &amp; Dairy</li><li>Spice</li></ul></div>
-    <div><h4>Contact</h4><ul><li>hello@krishihaat.com.bd</li><li>+880 1711-000000</li><li>House 12, Road 5, Dhanmondi, Dhaka 1205</li></ul></div>
-  </div>
-  <div class="base"><span>© 2027 KrishiHaat. Farm-to-home harvest pre-orders.</span><span>Privacy · Terms · Refund policy</span></div>
-  <p class="credits">Photographs from Wikimedia Commons, Flickr and the WordPress Photo Directory under CC0, CC BY and CC BY-SA licences; full credits in design/CREDITS.md.</p></footer>`;
+  const col = (h, items) => `<div><h4>${h}</h4><ul>${items.map(t => `<li><a href="#">${t}</a></li>`).join('')}</ul></div>`;
+  return `<footer class="footer"><div class="f-inner">
+    <div class="f-top"><div class="f-brand">${logo()}<p class="tag">Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>
+        <form class="f-news" aria-label="Harvest alerts"><label class="vh" for="fn">Email for harvest alerts</label><input id="fn" class="input" placeholder="Email for harvest alerts"><button class="btn btn-primary" type="button">Notify me</button></form>
+        <span class="hint">One email when a crop you follow opens. No spam.</span></div>
+      ${col('Explore', ['Harvest batches', 'Harvest assistant', 'How it works', 'Sell your harvest'])}
+      ${col('Categories', ['Fruit', 'Rice &amp; Grain', 'Fish', 'Honey &amp; Dairy', 'Vegetable'])}
+      <div><h4>Contact</h4><ul class="f-contact"><li>${ic('mail', 'i-sm')}hello@krishihaat.com.bd</li><li>${ic('phone', 'i-sm')}+880 1711-000000</li><li>${ic('pin', 'i-sm')}House 12, Road 5, Dhanmondi, Dhaka 1205</li></ul>
+        <div class="social"><a href="#" aria-label="KrishiHaat on X">${X_LOGO}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div></div></div>
+    <div class="base"><span>© 2027 KrishiHaat. Farm-to-home harvest pre-orders.</span><nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund policy</a></nav><span class="pay">Payments by SSLCommerz · bKash · Nagad · Visa</span></div>
+    <p class="credits">Photographs: Wikimedia Commons, Flickr and the WordPress Photo Directory (CC0, CC BY, CC BY-SA). Full credits in design/CREDITS.md.</p></div>
+  <div class="f-word" aria-hidden="true">KrishiHaat</div></footer>`;
 }
 
 /* ---------- public ---------- */
@@ -157,11 +160,14 @@ function home() {
       <div class="cal-body" style="position:relative">${rows}</div></div>
       <div class="cal-foot"><div class="key"><span><i style="background:#bbf7d0"></i>In season</span><span><i style="background:var(--brand)"></i>Peak</span></div><p class="now" data-now><b>June:</b> Himsagar, Langra, honey and hilsa are in season.</p></div></div></section>
   <section class="sec wrap"><div class="farmers2"><div class="grid-bg" aria-hidden="true"></div>
-    <div class="txt"><h2 class="head">Sell your harvest before it’s picked</h2>
-      <p>List a batch, set your own price per kg, and get paid weeks before harvest. No faria, no bepari, no aratdar in between.</p>
-      <div class="facts"><div><b class="num" data-count="0">0</b><span>middlemen</span></div><div><b class="num"><span data-count="100">100</span>%</b><span>paid before picking</span></div><div><b class="num" data-count="64">64</b><span>districts</span></div></div>
-      <div class="ctas"><a class="btn btn-paper" href="#">Register your farmer group ${ic('arrow', 'i-sm')}</a></div></div>
-    <img src="${IMG.cattle}" alt="A farmer walking his cattle between paddy fields"></div></section>
+    <div class="txt"><span class="f-tag">${ic('leaf', 'i-sm')} For farmer groups</span>
+      <h2 class="head">Sell your harvest before it’s picked</h2>
+      <p>List a batch, set your own price per kg, and get paid weeks before harvest. No faria, bepari or aratdar in between.</p>
+      <ul class="f-list">${['Verified by our team within a day', 'Your price per kg, your harvest date', 'Every buyer and payment in one dashboard'].map(t => `<li>${ic('check', 'i-sm')}${t}</li>`).join('')}</ul>
+      <div class="ctas"><a class="btn btn-paper btn-lg" href="#">Register your farmer group ${ic('arrow', 'i-sm')}</a><a class="btn btn-onDark btn-lg" href="#">How it works</a></div>
+      <dl class="f-stats"><div><dt>Middlemen</dt><dd class="num" data-count="0">0</dd></div><div><dt>Paid before picking</dt><dd class="num"><span data-count="100">100</span>%</dd></div><div><dt>Districts served</dt><dd class="num" data-count="64">64</dd></div></dl></div>
+    <div class="f-photo"><img src="${IMG.cattle}" alt="A farmer walking his cattle between paddy fields">
+      <div class="f-card"><span class="avatar">BM</span><div><b>Barind Mango Growers</b><span>Himsagar batch · 62% pre-sold</span></div><span class="f-amt num">৳1,48,800</span></div></div></div></section>
   <div style="height:120px"></div>${footer()}`;
 }
 

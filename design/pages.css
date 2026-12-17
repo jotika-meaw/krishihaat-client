@@ -87,16 +87,31 @@
 .kh .cal-foot .now b { font-weight: 600; }
 
 /* ---- farmer CTA: dark panel with grid + spotlight (Aceternity) ---- */
-.kh .farmers2 { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; background: #0c0a09; color: #fff; border-radius: 28px; min-height: 480px; }
-.kh .farmers2 .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 40px 40px; -webkit-mask-image: radial-gradient(ellipse 60% 80% at 20% 30%, #000, transparent 70%); mask-image: radial-gradient(ellipse 60% 80% at 20% 30%, #000, transparent 70%); }
-.kh .farmers2::after { content: ""; position: absolute; left: -10%; top: -40%; width: 70%; height: 120%; background: radial-gradient(closest-side, rgba(34,197,94,0.22), transparent); pointer-events: none; }
-.kh .farmers2 .txt { position: relative; z-index: 1; padding: 64px 56px; display: grid; gap: 18px; align-content: center; }
-.kh .farmers2 .txt p { color: rgba(255,255,255,0.72); font-size: 16px; max-width: 44ch; }
-.kh .farmers2 .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 40px; margin-top: 8px; }
-.kh .farmers2 .facts b { display: block; font-weight: 650; font-size: 40px; letter-spacing: -0.04em; line-height: 1; }
-.kh .farmers2 .facts span { font-size: 13px; color: rgba(255,255,255,0.6); }
-.kh .farmers2 .ctas { justify-content: flex-start; margin-top: 12px; }
-.kh .farmers2 > img { position: relative; width: 100%; height: 100%; object-fit: cover; }
+.kh .farmers2 { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr; gap: 12px; padding: 12px; background: #0c0a09; color: #fff; border-radius: 28px; }
+.kh .farmers2 .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse 55% 75% at 15% 20%, #000, transparent 70%); mask-image: radial-gradient(ellipse 55% 75% at 15% 20%, #000, transparent 70%); }
+.kh .farmers2::after { content: ""; position: absolute; left: -15%; top: -45%; width: 65%; height: 110%; background: radial-gradient(closest-side, rgba(34,197,94,0.2), transparent); pointer-events: none; }
+.kh .farmers2 .txt { position: relative; z-index: 1; padding: 52px 44px 40px; display: flex; flex-direction: column; gap: 18px; }
+.kh .f-tag { display: inline-flex; align-items: center; gap: 6px; width: max-content; height: 28px; padding: 0 12px; border-radius: var(--pill); background: rgba(255,255,255,0.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); font-size: 12.5px; font-weight: 500; color: #86efac; }
+.kh .farmers2 .head { color: #fff; max-width: 14ch; }
+.kh .farmers2 .txt > p { color: rgba(255,255,255,0.7); font-size: 16px; max-width: 46ch; }
+.kh .f-list { display: grid; gap: 10px; margin-top: 4px; }
+.kh .f-list li { display: flex; gap: 10px; align-items: center; font-size: 14.5px; color: rgba(255,255,255,0.88); }
+.kh .f-list .i { width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: rgba(34,197,94,0.18); color: #4ade80; stroke-width: 2.5; }
+.kh .farmers2 .ctas { justify-content: flex-start; margin-top: 10px; }
+.kh .btn-onDark { background: transparent; color: #fff; border-color: rgba(255,255,255,0.2); }
+.kh .btn-onDark:hover { background: rgba(255,255,255,0.08); }
+.kh .f-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: auto 0 0; padding-top: 36px; }
+.kh .f-stats > div { padding: 18px 0 0 20px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; justify-content: space-between; }
+.kh .f-stats > div:first-child { padding-left: 0; }
+.kh .f-stats > div + div { border-left: 1px solid rgba(255,255,255,0.12); }
+.kh .f-stats dt { font-size: 12.5px; color: rgba(255,255,255,0.55); }
+.kh .f-stats dd { margin: 6px 0 0; font-weight: 650; font-size: 36px; letter-spacing: -0.04em; line-height: 1; color: #fff; }
+.kh .f-photo { position: relative; z-index: 1; min-height: 560px; border-radius: 20px; overflow: hidden; }
+.kh .f-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kh .f-card { position: absolute; left: 16px; right: 16px; bottom: 16px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 16px 12px 12px; background: rgba(255,255,255,0.96); color: var(--fg); border-radius: 14px; box-shadow: var(--float); }
+.kh .f-card b { display: block; font-size: 14px; font-weight: 600; }
+.kh .f-card div span { font-size: 12.5px; color: var(--muted); }
+.kh .f-amt { font-weight: 650; font-size: 18px; letter-spacing: -0.03em; color: var(--brand); }
 
 /* ---- batches page ---- */
 .kh .phead { max-width: calc(var(--maxw) + var(--margin) * 2); margin: 0 auto; padding: 56px var(--margin) 0; display: grid; gap: 10px; }
@@ -299,7 +314,7 @@
   .kh .cal-months, .kh .cal-row { grid-template-columns: 150px repeat(12, 1fr); }
   .kh .cal-months button small { display: none; }
   .kh .farmers2 { grid-template-columns: 1fr; }
-  .kh .farmers2 > img { height: 320px; }
+  .kh .f-photo { min-height: 360px; }
   .kh .toolbar { grid-template-columns: 1fr 1fr; }
   .kh .toolbar .search { grid-column: 1 / -1; }
   .kh .detail { grid-template-columns: 1fr; gap: 28px; }
@@ -336,10 +351,14 @@
   .kh .cal-row .name { font-size: 12.5px; padding: 0 10px; }
   .kh .cal-months .corner { padding: 0 10px; }
   .kh .cal-scroll { overflow-x: auto; }
-  .kh .farmers2 { border-radius: 20px; }
-  .kh .farmers2 .txt { padding: 36px 22px; }
-  .kh .farmers2 .facts { gap: 24px; }
-  .kh .farmers2 .facts b { font-size: 30px; }
+  .kh .farmers2 { border-radius: 20px; padding: 8px; }
+  .kh .farmers2 .txt { padding: 32px 16px 24px; }
+  .kh .farmers2 .ctas { display: grid; }
+  .kh .f-stats dd { font-size: 26px; }
+  .kh .f-stats > div { padding-left: 12px; }
+  .kh .f-photo { min-height: 300px; border-radius: 14px; }
+  .kh .f-card { left: 8px; right: 8px; bottom: 8px; }
+  .kh .f-amt { font-size: 15px; }
   .kh .phead { padding-top: 32px; }
   .kh .phead .display { font-size: 34px; }
   .kh .toolbar { grid-template-columns: 1fr auto; margin-top: 20px; }
