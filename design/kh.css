@@ -318,7 +318,7 @@
 .kh .f-inner { max-width: var(--maxw); margin: 0 auto; position: relative; z-index: 1; }
 .kh .f-top { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.4fr; gap: 48px; }
 .kh .f-brand { display: grid; gap: 14px; align-content: start; }
-.kh .footer .tag { max-width: 36ch; color: var(--muted); font-size: 14.5px; }
+.kh .footer .tag { margin-top: -10px; max-width: 36ch; color: var(--muted); font-size: 14.5px; }
 .kh .f-news { display: grid; grid-template-columns: 1fr auto; gap: 6px; max-width: 380px; padding: 5px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--sh-1); margin-top: 6px; }
 .kh .f-news .input { border: 0; box-shadow: none; height: 38px; }
 .kh .f-news .btn { height: 38px; padding: 0 14px; font-size: 13.5px; }
@@ -337,10 +337,9 @@
 .kh .footer .base nav a:hover { color: var(--fg); }
 .kh .footer .base .pay { margin-left: auto; }
 .kh .footer .credits { margin-top: 8px; font-size: 12px; color: #a8a29e; }
-.kh .f-lockup { --f-leaf: var(--surface); display: flex; align-items: center; justify-content: center; gap: 2.2cqi; margin-top: 40px; color: var(--brand-tint-2); line-height: 0.8; white-space: nowrap; user-select: none; -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%); mask-image: linear-gradient(180deg, #000 35%, transparent 100%); }
-.kh .f-lockup svg { width: 13.5cqi; height: 13.5cqi; flex: none; color: var(--brand); opacity: 0.16; }
-.kh .f-lockup span { font-weight: 700; font-size: 16.5cqi; letter-spacing: -0.065em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--brand) 35%, transparent); }
-.kh .f-lockup b { font-weight: 700; color: color-mix(in srgb, var(--brand) 16%, transparent); -webkit-text-stroke: 0; }
+.kh .f-lockup { max-width: var(--maxw); margin-left: auto; margin-right: auto; display: flex; align-items: center; justify-content: center; gap: 2.4cqi; padding: 56px 0 64px; margin-top: 48px; border-top: 1px solid var(--border); user-select: none; }
+.kh .f-lockup svg { width: 10.5cqi; height: 10.5cqi; flex: none; }
+.kh .f-lockup span { font-weight: 650; font-size: 12.5cqi; line-height: 1; letter-spacing: -0.05em; color: var(--fg); white-space: nowrap; transform: translateY(-0.04em); }
 
 /* ---------------------------------------------------------------------------
    Container breakpoints

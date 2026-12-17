@@ -107,7 +107,7 @@ function nav(active = 'Home', who = null) {
 function footer() {
   const col = (h, items) => `<div><h4>${h}</h4><ul>${items.map(t => `<li><a href="#">${t}</a></li>`).join('')}</ul></div>`;
   return `<footer class="footer"><div class="f-inner">
-    <div class="f-top"><div class="f-brand">${logo()}<p class="tag">Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>
+    <div class="f-top"><div class="f-brand"><h4>Get harvest alerts</h4><p class="tag">Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>
         <form class="f-news" aria-label="Harvest alerts"><label class="vh" for="fn">Email for harvest alerts</label><input id="fn" class="input" placeholder="Email for harvest alerts"><button class="btn btn-primary" type="button">Notify me</button></form>
         <span class="hint">One email when a crop you follow opens. No spam.</span></div>
       ${col('Explore', ['Harvest batches', 'Harvest assistant', 'How it works', 'Sell your harvest'])}
@@ -116,7 +116,7 @@ function footer() {
         <div class="social"><a href="#" aria-label="KrishiHaat on X">${X_LOGO}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div></div></div>
     <div class="base"><span>© 2027 KrishiHaat. Farm-to-home harvest pre-orders.</span><nav aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund policy</a></nav><span class="pay">Payments by SSLCommerz · bKash · Nagad · Visa</span></div>
     <p class="credits">Photographs: Wikimedia Commons, Flickr and the WordPress Photo Directory (CC0, CC BY, CC BY-SA). Full credits in design/CREDITS.md.</p></div>
-  <div class="f-lockup" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V13" stroke="var(--f-leaf)" stroke-width="2" stroke-linecap="round"/><path d="M16 18c-4.2 0-7-2.9-7-7.5 4.2 0 7 2.9 7 7.5Zm0-2.5c3.6 0 6-2.5 6-6.5-3.6 0-6 2.5-6 6.5Z" fill="var(--f-leaf)"/></svg><span>Krishi<b>Haat</b></span></div></footer>`;
+  <div class="f-lockup" aria-hidden="true">${MARK}<span>KrishiHaat</span></div></footer>`;
 }
 
 /* ---------- public ---------- */

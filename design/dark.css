@@ -87,10 +87,6 @@
 .kh.dark .farmers2 { background: #141211; box-shadow: inset 0 0 0 1px var(--border); }
 .kh.dark .f-card { background: rgba(12,10,9,0.9); color: var(--fg); }
 .kh.dark .f-amt { color: var(--brand); }
-.kh.dark .f-lockup { --f-leaf: var(--surface); }
-.kh.dark .f-lockup svg { opacity: 0.22; }
-.kh.dark .f-lockup span { -webkit-text-stroke-color: rgba(34, 197, 94, 0.35); }
-.kh.dark .f-lockup b { color: rgba(34, 197, 94, 0.16); }
 .kh.dark .footer .social a, .kh.dark .f-news { background: var(--muted-bg); }
 .kh.dark .f-news .input { background: transparent; }
 .kh.dark .footer .credits { color: #6b6460; }
@@ -122,6 +118,6 @@
 .kh.dark svg [fill="#78716c"] { fill: #a8a29e; }
 .kh.dark svg [fill="#fafaf9"] { fill: #141211; }
 .kh.dark svg text[fill="#15803d"] { fill: #d6d3d1; }
-.kh.dark .logo svg rect { fill: #22c55e; }
-.kh.dark .logo svg path[fill="#fff"] { fill: #04130a; }
-.kh.dark .logo svg path[stroke="#fff"] { stroke: #04130a; }
+.kh.dark :is(.logo, .f-lockup) svg rect { fill: #22c55e; }
+.kh.dark :is(.logo, .f-lockup) svg path[fill="#fff"] { fill: #04130a; }
+.kh.dark :is(.logo, .f-lockup) svg path[stroke="#fff"] { stroke: #04130a; }
