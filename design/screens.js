@@ -50,7 +50,7 @@ const P = {
 const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const X_LOGO = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 const G_LOGO = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 0 1 5.5 12c0-.72.13-1.43.34-2.09V7.07H2.18A11 11 0 0 0 1 12c0 1.78.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>';
-const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="currentColor"/><path d="M16 26V9" stroke="var(--mark-ink, #ecebe7)" stroke-width="1.8"/><path d="M16 13c-3.5-.4-5.6-2.6-6-6 3.5.4 5.6 2.6 6 6Zm0 0c3.5-.4 5.6-2.6 6-6-3.5.4-5.6 2.6-6 6Zm0 6c-3.5-.4-5.6-2.6-6-6 3.5.4 5.6 2.6 6 6Zm0 0c3.5-.4 5.6-2.6 6-6-3.5.4-5.6 2.6-6 6Z" fill="var(--mark-ink, #ecebe7)"/></svg>';
+const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#15803d"/><path d="M16 25V13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M16 18c-4.2 0-7-2.9-7-7.5 4.2 0 7 2.9 7 7.5Zm0-2.5c3.6 0 6-2.5 6-6.5-3.6 0-6 2.5-6 6.5Z" fill="#fff"/></svg>';
 const logo = (s = '') => `<a class="logo" href="#" style="${s}">${MARK}<span>KrishiHaat</span></a>`;
 const tk = n => '৳' + Number(n).toLocaleString('en-IN');
 
@@ -106,12 +106,12 @@ function nav(active = 'Home', who = null) {
 }
 function footer() {
   return `<footer class="footer"><div class="top">
-    <div>${logo('color:#ecebe7;--mark-ink:#222a08')}<p class="tag">Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>
+    <div>${logo()}<p class="tag">Pre-order the harvest straight from verified farmer groups. Paid before picking, delivered after.</p>
       <div class="social"><a href="#" aria-label="KrishiHaat on X">${X_LOGO}</a><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div></div>
-    <div><h4>Explore</h4><ul><li><a href="#">Harvest batches</a></li><li><a href="#">Harvest assistant</a></li><li><a href="#">About and how it works</a></li><li><a href="#">Sell your harvest</a></li></ul></div>
-    <div><h4>Crop categories</h4><ul><li>Fruit</li><li>Vegetable</li><li>Rice &amp; Grain</li><li>Fish</li><li>Honey &amp; Dairy</li><li>Spice</li></ul></div>
-    <div><h4>Contact</h4><ul><li>${'hello@krishihaat.com.bd'}</li><li>+880 1711-000000</li><li>House 12, Road 5, Dhanmondi, Dhaka 1205</li></ul></div>
-  </div><div class="wordmark" aria-hidden="true">KrishiHaat</div>
+    <div><h4>Explore</h4><ul><li><a href="#">Harvest batches</a></li><li><a href="#">Harvest assistant</a></li><li><a href="#">How it works</a></li><li><a href="#">Sell your harvest</a></li></ul></div>
+    <div><h4>Categories</h4><ul><li>Fruit</li><li>Vegetable</li><li>Rice &amp; Grain</li><li>Fish</li><li>Honey &amp; Dairy</li><li>Spice</li></ul></div>
+    <div><h4>Contact</h4><ul><li>hello@krishihaat.com.bd</li><li>+880 1711-000000</li><li>House 12, Road 5, Dhanmondi, Dhaka 1205</li></ul></div>
+  </div>
   <div class="base"><span>© 2027 KrishiHaat. Farm-to-home harvest pre-orders.</span><span>Privacy · Terms · Refund policy</span></div>
   <p class="credits">Photographs from Wikimedia Commons, Flickr and the WordPress Photo Directory under CC0, CC BY and CC BY-SA licences; full credits in design/CREDITS.md.</p></footer>`;
 }
@@ -126,44 +126,43 @@ function home() {
     add(c.m[0], c.m[1], ''); add(c.peak[0], c.peak[1], 'peak');
     return `<div class="cal-row" data-m="${c.m.join(',')}"><div class="name"><img src="${c.img}" alt="">${c.name}</div>${segs.join('')}</div>`;
   }).join('');
+  const marq = [[IMG.mangoGreen, 'Himsagar mango', 'Rajshahi'], [IMG.paddy, 'Katarivog rice', 'Dinajpur'], [IMG.honey, 'Khalisha honey', 'Satkhira'], [IMG.lychee, 'Bombai lychee', 'Dinajpur'], [IMG.hilsa, 'Padma hilsa', 'Chandpur'], [IMG.gur, 'Date-palm gur', 'Jessore'], [IMG.potato, 'Diamond potato', 'Munshiganj'], [IMG.chili, 'Bogura chilli', 'Bogura']]
+    .map(([s, n, d]) => `<span class="mq-item"><img src="${s}" alt=""><b>${n}</b><span>${d}</span></span>`).join('');
+  const steps = [['search', 'Choose a harvest', 'Browse open batches by crop, district and harvest date.', 'Picking in 18 days'], ['scale', 'Pre-order in kilos', 'Book whole kilos from the batch minimum. See stock update live.', '12 kg × ৳120'], ['lock', 'Pay securely', 'bKash, Nagad, Rocket or card through SSLCommerz. Kilos are held once it clears.', 'Payment verified'], ['truck', 'Delivered after harvest', 'Track it from confirmed to dispatched to your door.', '2 to 4 days']];
   return `${nav('Home')}
-  <section class="hero"><div class="hero-sheet">
+  <section class="hero2"><div class="dots" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <a class="shiny" href="#"><span class="dot-live"></span><span class="shine">Mango season is open · 14 batches taking orders</span>${ic('right', 'i-sm')}</a>
       <h1 class="display">Book the harvest before it’s picked</h1>
-      <p class="lead">Reserve kilos of Rajshahi mango, Dinajpur rice or Sundarbans honey straight from verified farmer groups. Pay securely now; it reaches your door after harvest.</p>
-      <div class="ctas"><a class="btn btn-primary" href="#">Browse harvests ${ic('arrow', 'i-sm')}</a><a class="btn btn-secondary" href="#">Sell your harvest</a></div>
-      <div class="ledger"><h2>Picking soon</h2>
-        ${[B[6], B[0], B[2]].map(b => `<a href="#"><img src="${b.img}" alt=""><div><strong>${b.crop}</strong><span>${b.farm}, ${b.d}</span></div><div class="when num">${b.date.slice(0, 6)}<span>${b.left ? b.left + ' kg left' : 'Sold out'}</span></div></a>`).join('')}
-      </div></div>
-    <div class="hero-photo" data-fade>
-      <img class="on" src="${IMG.paddy}" alt="Farmers cutting paddy in a wet field" data-bar="<span><b>Now harvesting</b> Katarivog paddy, Birganj</span><span class='num'>1,900 of 2,500 kg open</span>">
-      <img src="${IMG.orchard}" alt="Mango orchard beside a paddy field" data-bar="<span><b>Next</b> Himsagar mango, Rajshahi · 10 Jun</span><span class='num'>760 of 2,000 kg open</span>">
-      <img src="${IMG.honey}" alt="Honey collectors in the Sundarbans mangrove" data-bar="<span><b>Next</b> Khalisha honey, Koyra · 15 May</span><span class='num'>84 of 300 kg open</span>">
-      <div class="bar"><span><b>Now harvesting</b> Katarivog paddy, Birganj</span><span class="num">1,900 of 2,500 kg open</span></div></div>
+      <p class="lead">Pre-order Rajshahi mango, Dinajpur rice or Sundarbans honey straight from verified farmer groups. Pay now; it reaches your door after harvest.</p>
+      <div class="ctas"><a class="btn btn-primary btn-lg" href="#">Browse harvests ${ic('arrow', 'i-sm')}</a><a class="btn btn-secondary btn-lg" href="#">Sell your harvest</a></div>
+    </div>
+    <div class="hero-stage">
+      <div class="hero-photo" data-fade>
+        <img class="on" src="${IMG.paddy}" alt="Farmers cutting paddy in a wet field" data-bar="<span class='k'>Now harvesting</span><b>Katarivog paddy · Birganj</b><span class='num m'>1,900 of 2,500 kg open</span>">
+        <img src="${IMG.orchard}" alt="Mango orchard beside a paddy field" data-bar="<span class='k'>Next · 10 Jun</span><b>Himsagar mango · Rajshahi</b><span class='num m'>760 of 2,000 kg open</span>">
+        <img src="${IMG.honey}" alt="Honey collectors in the Sundarbans mangrove" data-bar="<span class='k'>Next · 15 May</span><b>Khalisha honey · Koyra</b><span class='num m'>84 of 300 kg open</span>">
+      </div>
+      <div class="float-card beam"><div class="bar"><span class="k">Now harvesting</span><b>Katarivog paddy · Birganj</b><span class="num m">1,900 of 2,500 kg open</span></div><div class="meter"><i style="width:24%"></i></div></div>
+      <div class="float-chip">${ic('shield', 'i-sm')} <span><b>32 verified</b> farmer groups</span></div>
+    </div>
   </section>
-  <section class="sec"><div class="sec-head"><div><h2 class="head">Open for pre-order</h2><p>The six newest batches still taking orders. Prices are per kg and set by the farmer group.</p></div><a class="btn btn-secondary" href="#">All 14 batches ${ic('arrow', 'i-sm')}</a></div>
+  <section class="marquee" aria-label="Crops on KrishiHaat"><div class="mq-track">${marq}${marq}</div></section>
+  <section class="sec wrap"><div class="sec-head"><div><h2 class="head">Open for pre-order</h2><p class="muted">The six newest batches still taking orders. Prices are per kg, set by the farmer group.</p></div><a class="btn btn-secondary" href="#">View all 14 ${ic('arrow', 'i-sm')}</a></div>
     <div class="card-grid">${LATEST.map(bcard).join('')}</div></section>
-  <section class="how"><div class="copy"><h2 class="head" style="color:var(--on-ink)">From the field to your door</h2>
-      <p>Four steps, and the farmer is paid before anyone picks. Your kilos are held for you the moment the payment clears.</p><a class="btn btn-paper" href="#">See how it works</a></div>
-    <div class="slip" role="table" aria-label="How KrishiHaat works">
-      <div class="slip-top"><span>Order slip</span><span>Himsagar Mango · Rajshahi</span></div>
-      <h3>Today</h3>
-      <div class="row"><span>Choose a harvest</span><i class="dots"></i><span>14 batches open</span></div>
-      <div class="row"><span>Pre-order in kg</span><i class="dots"></i><span>10 kg × ৳120</span></div>
-      <h3>At checkout</h3>
-      <div class="row"><span>Pay securely with SSLCommerz</span><i class="dots"></i><span>bKash, Nagad, card</span></div>
-      <h3>After harvest, 10 June</h3>
-      <div class="row"><span>Get it delivered</span><i class="dots"></i><span>2 to 4 days</span></div>
-      <div class="total"><span>10 kg Himsagar at your door</span><span class="num">৳1,350</span></div></div></section>
-  <section class="sec"><div class="sec-head"><div><h2 class="head">What’s ripe, month by month</h2><p>Bangladesh harvests to its own calendar. Pick a month to see what farmer groups are picking.</p></div></div>
+  <section class="sec wrap"><div class="sec-head center"><div><h2 class="head">From the field to your door</h2><p class="muted">Four steps, and the farmer is paid before anyone picks.</p></div></div>
+    <div class="bento">${steps.map(([i, t, p, chip], n) => `<article class="tile t${n + 1}"><span class="tile-ico">${ic(i)}</span><h3>${t}</h3><p>${p}</p><span class="tile-chip num">${chip}</span>${n === 0 ? `<img src="${IMG.mangoRipe}" alt="">` : ''}</article>`).join('')}</div></section>
+  <section class="sec wrap"><div class="sec-head"><div><h2 class="head">What’s ripe, month by month</h2><p class="muted">Bangladesh harvests to its own calendar. Pick a month.</p></div></div>
     <div class="cal"><div class="cal-scroll"><div class="cal-months"><div class="corner">Crop</div>${months.map((m, i) => `<button aria-pressed="${i === 5}" data-month="${i + 1}">${m}<small>${bn[i]}</small></button>`).join('')}</div>
       <div class="cal-body" style="position:relative">${rows}</div></div>
-      <div class="cal-foot"><div class="key"><span><i style="background:#c3c99e"></i>In season</span><span><i style="background:var(--ink)"></i>Peak</span></div><p class="now" data-now><b>June:</b> Himsagar, Langra, honey and hilsa are in season. 6 batches open.</p></div></div></section>
-  <section class="farmers"><img src="${IMG.cattle}" alt="A farmer walking his cattle between paddy fields">
-    <div class="txt"><h2 class="head" style="color:#f6f5f1">Sell your harvest before it’s picked</h2>
-      <p>Between a Rajshahi orchard and a Dhaka kitchen sit three or four middlemen. List a batch, set your own price per kg, and get paid weeks before harvest.</p>
-      <div class="facts"><div><b>0</b><span>middlemen between you and the buyer</span></div><div><b>100%</b><span>paid before picking</span></div><div><b>64</b><span>districts you can deliver to</span></div></div>
-      <a class="btn btn-paper" href="#">Register your farmer group</a></div></section>
-  <div style="height:144px"></div>${footer()}`;
+      <div class="cal-foot"><div class="key"><span><i style="background:#bbf7d0"></i>In season</span><span><i style="background:var(--brand)"></i>Peak</span></div><p class="now" data-now><b>June:</b> Himsagar, Langra, honey and hilsa are in season.</p></div></div></section>
+  <section class="sec wrap"><div class="farmers2"><div class="grid-bg" aria-hidden="true"></div>
+    <div class="txt"><h2 class="head">Sell your harvest before it’s picked</h2>
+      <p>List a batch, set your own price per kg, and get paid weeks before harvest. No faria, no bepari, no aratdar in between.</p>
+      <div class="facts"><div><b class="num" data-count="0">0</b><span>middlemen</span></div><div><b class="num"><span data-count="100">100</span>%</b><span>paid before picking</span></div><div><b class="num" data-count="64">64</b><span>districts</span></div></div>
+      <div class="ctas"><a class="btn btn-paper" href="#">Register your farmer group ${ic('arrow', 'i-sm')}</a></div></div>
+    <img src="${IMG.cattle}" alt="A farmer walking his cattle between paddy fields"></div></section>
+  <div style="height:120px"></div>${footer()}`;
 }
 
 function batches(opts = {}) {
@@ -261,7 +260,7 @@ function auth(kind = 'login') {
     <div class="banner info" style="padding:14px 16px">${ic('shield')}<p class="small">Farmer groups can post batches after an admin verifies the account, usually within a day.</p></div>
     <button class="btn btn-primary btn-block">Create account</button><button type="button" class="btn btn-google btn-block">${G_LOGO} Sign up with Google</button>
     <p class="muted" style="text-align:center">Already have an account? <a class="link" href="#">Log in</a></p></form>`;
-  return `<div class="auth"><div class="auth-photo"><img src="${kind === 'login' ? IMG.sickles : IMG.farmer}" alt="">${logo('color:#f6f5f1;--mark-ink:#38450f')}
+  return `<div class="auth"><div class="auth-photo"><img src="${kind === 'login' ? IMG.sickles : IMG.farmer}" alt="">${logo('color:#fafaf9;--mark-ink:#15803d')}
     <div class="q"><p>${kind === 'login' ? 'The farmer is paid before the sickle comes out.' : 'Set your price. Know your demand before harvest.'}</p><span class="muted small">${kind === 'login' ? 'Kachhi sickles on cut paddy straw' : 'A farmer in his field, Bangladesh'}</span></div></div>
     <div class="auth-form">${kind === 'login' ? login : reg}</div></div>`;
 }
@@ -351,7 +350,7 @@ function opTable(compact = false) {
   return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Batch</th><th>Crop</th><th>Harvest</th><th>Sold / total</th><th class="r">Price/kg</th><th>Status</th><th class="r">Actions</th></tr></thead><tbody>
   ${OPB.map(([b, sold, s, n]) => `<tr><td><div class="cell-main"><img class="thumb" src="${b.img}" alt=""><div><strong>${b.t}</strong><span>${n} orders</span></div></div></td><td>${b.crop}</td><td class="num">${b.date}</td>
    <td style="min-width:150px"><div class="num small" style="margin-bottom:6px">${sold.toLocaleString('en-IN')} / ${b.total.toLocaleString('en-IN')} kg</div><div class="meter"><i style="width:${sold / b.total * 100}%"></i></div></td><td class="r">${tk(b.p)}</td><td>${badge(s)}</td>
-   <td><div class="acts">${compact ? `<a class="btn btn-xs btn-secondary" href="#">View orders</a>` : s === 'open' ? `<a class="btn btn-xs btn-secondary" href="#">Orders</a><button class="btn btn-xs btn-secondary">${ic('pencil', 'i-sm')} Edit</button><button class="btn btn-xs btn-primary">${ic('truck', 'i-sm')} Mark dispatched</button><button class="btn btn-xs btn-ghost" style="color:#87301a">Cancel</button><button class="btn btn-xs btn-ghost is-disabled" title="Has confirmed orders" disabled>${ic('trash', 'i-sm')}</button>` : s === 'dispatched' ? `<a class="btn btn-xs btn-secondary" href="#">Orders</a><button class="btn btn-xs btn-primary">${ic('check', 'i-sm')} Mark delivered</button>` : `<a class="btn btn-xs btn-secondary" href="#">Orders</a>`}</div></td></tr>`).join('')}</tbody></table></div>`;
+   <td><div class="acts">${compact ? `<a class="btn btn-xs btn-secondary" href="#">View orders</a>` : s === 'open' ? `<a class="btn btn-xs btn-secondary" href="#">Orders</a><button class="btn btn-xs btn-secondary">${ic('pencil', 'i-sm')} Edit</button><button class="btn btn-xs btn-primary">${ic('truck', 'i-sm')} Mark dispatched</button><button class="btn btn-xs btn-ghost" style="color:#dc2626">Cancel</button><button class="btn btn-xs btn-ghost is-disabled" title="Has confirmed orders" disabled>${ic('trash', 'i-sm')}</button>` : s === 'dispatched' ? `<a class="btn btn-xs btn-secondary" href="#">Orders</a><button class="btn btn-xs btn-primary">${ic('check', 'i-sm')} Mark delivered</button>` : `<a class="btn btn-xs btn-secondary" href="#">Orders</a>`}</div></td></tr>`).join('')}</tbody></table></div>`;
 }
 function myBatches() {
   return dash('operator', 'My batches', `${ph('My batches', 'Edit a batch only while it is open. A batch with confirmed orders can be cancelled, not deleted.', '<a class="btn btn-primary" href="#">' + ic('plus', 'i-sm') + ' Add batch</a>')}
@@ -362,7 +361,7 @@ function batchOrders() {
   return dash('operator', 'My batches', `<a class="link" href="#" style="display:inline-flex;gap:6px;align-items:center">${ic('left', 'i-sm')} My batches</a>
   ${ph('Rajshahi Himsagar Mango, early harvest', 'Harvest 10 Jun 2027 · ৳120/kg · min 5 kg', '<div style="display:flex;gap:8px">' + badge('open') + '</div>')}
   ${stats([['Total orders', '23', '20 paid, 3 not'], ['Kg sold', '1,240', 'Confirmed orders only', 'kg'], ['Kg left', '760', 'Of 2,000 kg', 'kg'], ['Revenue', '৳1,51,800', 'Valid payments']])}
-  <section class="panel"><div class="panel-head"><h2>Buyers</h2><div style="display:flex;gap:8px"><button class="btn btn-sm btn-primary">${ic('truck', 'i-sm')} Mark dispatched</button><button class="btn btn-sm btn-secondary" style="color:#87301a">Cancel batch</button></div></div>
+  <section class="panel"><div class="panel-head"><h2>Buyers</h2><div style="display:flex;gap:8px"><button class="btn btn-sm btn-primary">${ic('truck', 'i-sm')} Mark dispatched</button><button class="btn btn-sm btn-secondary" style="color:#dc2626">Cancel batch</button></div></div>
   <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Buyer</th><th>Phone</th><th>Delivery</th><th class="r">Kg</th><th class="r">Amount</th><th>Order</th><th>Payment</th></tr></thead><tbody>
   ${buyers.map(r => `<tr><td><div class="cell-main"><span class="avatar sm">${r[0].split(' ').map(s => s[0]).join('')}</span><strong>${r[0]}</strong></div></td><td class="num">${r[1]}</td><td><strong style="font-weight:600">${r[2]}</strong><div class="small muted">${r[3]}</div></td><td class="r">${r[4]}</td><td class="r">${tk(r[4] * 120 + 150)}</td><td>${badge(r[5])}</td><td>${badge(r[6])}</td></tr>`).join('')}</tbody></table></div></section>`, 'Batch orders');
 }
@@ -384,8 +383,8 @@ function adminOverview() {
   const cats = [['Fruit', 412000], ['Fish', 238500], ['Honey & Dairy', 176400], ['Rice & Grain', 121900], ['Vegetable', 22300], ['Spice', 13400]];
   const max = 450000, H = 230, bw = 64, gap = 46;
   const svg = `<svg viewBox="0 0 ${cats.length * (bw + gap) + 60} 300" role="img" aria-label="Revenue by crop category: Fruit is highest at 4.1 lakh taka">
-    ${[0, 1, 2, 3, 4].map(i => `<line x1="56" x2="100%" y1="${20 + H - i * H / 4}" y2="${20 + H - i * H / 4}" stroke="#e2e0d9"/><text x="48" y="${24 + H - i * H / 4}" text-anchor="end" font-size="12" fill="#59633a">${i ? '৳' + (i * 1.125).toFixed(1).replace('.0', '') + 'L' : '0'}</text>`).join('')}
-    ${cats.map(([c, v], i) => { const h = v / max * H, x = 70 + i * (bw + gap); return `<rect x="${x}" y="${20 + H - h}" width="${bw}" height="${h}" fill="${i === 0 ? '#38450f' : '#a9b17a'}"/><text x="${x + bw / 2}" y="${12 + H - h}" text-anchor="middle" font-size="13" font-weight="600" fill="#38450f">${tk(v).replace(',000', 'k').replace(/,(\d)00$/, '.$1k')}</text><text x="${x + bw / 2}" y="${H + 42}" text-anchor="middle" font-size="13" fill="#38450f">${c}</text>`; }).join('')}</svg>`;
+    ${[0, 1, 2, 3, 4].map(i => `<line x1="56" x2="100%" y1="${20 + H - i * H / 4}" y2="${20 + H - i * H / 4}" stroke="#f5f5f4" stroke-dasharray="3 3"/><text x="48" y="${24 + H - i * H / 4}" text-anchor="end" font-size="12" fill="#78716c">${i ? '৳' + (i * 1.125).toFixed(1).replace('.0', '') + 'L' : '0'}</text>`).join('')}
+    ${cats.map(([c, v], i) => { const h = v / max * H, x = 70 + i * (bw + gap); return `<rect rx="6" x="${x}" y="${20 + H - h}" width="${bw}" height="${h}" fill="${i === 0 ? '#15803d' : '#bbf7d0'}"/><text x="${x + bw / 2}" y="${12 + H - h}" text-anchor="middle" font-size="13" font-weight="600" fill="#15803d">৳${Math.round(v / 1000)}k</text><text x="${x + bw / 2}" y="${H + 42}" text-anchor="middle" font-size="13" fill="#15803d">${c}</text>`; }).join('')}</svg>`;
   return dash('admin', 'Overview', `${ph('Platform overview', 'Figures are built from MongoDB aggregation and include valid payments only.')}
   ${stats([['Total users', '312', '281 buyers, 30 operators, 1 admin'], ['Operators', '30', '3 waiting for verification'], ['Total batches', '46', '14 open now'], ['Total revenue', '৳9,84,500', 'From 412 valid payments']])}
   <div class="grid-2"><section class="panel"><div class="panel-head"><h2>Revenue by crop category</h2><select class="select" style="width:160px;height:38px"><option>This season</option></select></div><div class="chart">${svg}</div><p class="small muted" style="padding:0 20px 20px">Fruit brings in 42% of revenue; mango batches alone are 36%.</p></section>
@@ -428,7 +427,7 @@ function transactions() {
 
 /* ---------- shared states ---------- */
 function emptyState(h, p, act) {
-  return `<div class="empty"><svg class="art" viewBox="0 0 180 120" aria-hidden="true"><path d="M10 100h160" stroke="#38450f" stroke-width="2"/><path d="M20 100c10-14 20-14 30 0M60 100c10-14 20-14 30 0M100 100c10-14 20-14 30 0M140 100c10-14 20-14 30 0" stroke="#a9b17a" stroke-width="2" fill="none"/><path d="M90 100V52" stroke="#38450f" stroke-width="2"/><path d="M90 66c-10-1-16-7-17-17 10 1 16 7 17 17Zm0 0c10-1 16-7 17-17-10 1-16 7-17 17Z" fill="#38450f"/><circle cx="146" cy="30" r="12" fill="none" stroke="#a9b17a" stroke-width="2"/></svg><h3>${h}</h3><p>${p}</p>${act || ''}</div>`;
+  return `<div class="empty"><svg class="art" viewBox="0 0 180 120" aria-hidden="true"><path d="M10 100h160" stroke="#15803d" stroke-width="2"/><path d="M20 100c10-14 20-14 30 0M60 100c10-14 20-14 30 0M100 100c10-14 20-14 30 0M140 100c10-14 20-14 30 0" stroke="#bbf7d0" stroke-width="2" fill="none"/><path d="M90 100V52" stroke="#15803d" stroke-width="2"/><path d="M90 66c-10-1-16-7-17-17 10 1 16 7 17 17Zm0 0c10-1 16-7 17-17-10 1-16 7-17 17Z" fill="#15803d"/><circle cx="146" cy="30" r="12" fill="none" stroke="#bbf7d0" stroke-width="2"/></svg><h3>${h}</h3><p>${p}</p>${act || ''}</div>`;
 }
 function receipt(kind) {
   const K = {
@@ -441,10 +440,10 @@ function receipt(kind) {
 }
 function notFound() {
   return `${nav('')}<section class="nf"><div><h1 class="display">This field hasn’t been planted</h1><p class="lead">The page you’re looking for doesn’t exist, or the batch has been taken down by its farmer group.</p><a class="btn btn-primary" href="#">${ic('home', 'i-sm')} Back to home</a></div>
-  <svg viewBox="0 0 560 420" role="img" aria-label="An empty ploughed field with a signpost reading 404"><rect width="560" height="420" fill="#f6f5f1"/><circle cx="440" cy="96" r="42" fill="none" stroke="#a9b17a" stroke-width="3"/>
-  ${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${-40 + i * 10} ${250 + i * 26} Q 280 ${226 + i * 22} ${600 - i * 10} ${250 + i * 26}" fill="none" stroke="${i % 2 ? '#a9b17a' : '#38450f'}" stroke-width="3"/>`).join('')}
-  <path d="M170 286V150" stroke="#38450f" stroke-width="6"/><rect x="104" y="140" width="150" height="62" fill="#38450f"/><text x="179" y="184" text-anchor="middle" font-family="Boska, serif" font-size="40" fill="#ecebe7">404</text>
-  <path d="M400 300v-54M400 262c-14-2-22-10-24-24 14 2 22 10 24 24Zm0 0c14-2 22-10 24-24-14 2-22 10-24 24Z" stroke="#38450f" stroke-width="3" fill="#38450f"/></svg></section>${footer()}`;
+  <svg viewBox="0 0 560 420" role="img" aria-label="An empty ploughed field with a signpost reading 404"><rect width="560" height="420" fill="#fafaf9"/><circle cx="440" cy="96" r="42" fill="none" stroke="#bbf7d0" stroke-width="3"/>
+  ${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${-40 + i * 10} ${250 + i * 26} Q 280 ${226 + i * 22} ${600 - i * 10} ${250 + i * 26}" fill="none" stroke="${i % 2 ? '#bbf7d0' : '#15803d'}" stroke-width="3"/>`).join('')}
+  <path d="M170 286V150" stroke="#15803d" stroke-width="6"/><rect x="104" y="140" width="150" height="62" fill="#15803d"/><text x="179" y="184" text-anchor="middle" font-family="Geist, sans-serif" font-size="40" fill="#ffffff">404</text>
+  <path d="M400 300v-54M400 262c-14-2-22-10-24-24 14 2 22 10 24 24Zm0 0c14-2 22-10 24-24-14 2-22 10-24 24Z" stroke="#15803d" stroke-width="3" fill="#15803d"/></svg></section>${footer()}`;
 }
 function forbidden() {
   return dash('operator', 'Overview', `<div class="panel">${emptyState('This page is for admins', 'You’re signed in as a farmer group, so this part of the dashboard isn’t available to you.', '<a class="btn btn-primary" href="#">Go to your dashboard</a>')}</div>`, 'Forbidden');
@@ -457,13 +456,13 @@ function loading() {
 function components() {
   const sec = (t, body) => `<section style="display:grid;gap:16px"><h2 class="label" style="font-size:15px">${t}</h2>${body}</section>`;
   return `<div style="padding:48px;display:grid;gap:44px">
-  ${sec('Buttons: flat, square, one fill', `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn btn-primary">Browse harvests</button><button class="btn btn-secondary">Sell your harvest</button><button class="btn btn-ghost">Log in</button><button class="btn btn-primary focus-demo">Focused</button><button class="btn is-disabled" disabled>Disabled</button><button class="btn btn-danger">Cancel batch</button><button class="btn btn-sm btn-primary">Small</button><button class="btn btn-xs btn-secondary">Extra small</button><a class="link" href="#">Text link</a></div>`)}
+  ${sec('Buttons · shadcn/ui', `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn btn-primary">Browse harvests</button><button class="btn btn-secondary">Sell your harvest</button><button class="btn btn-ghost">Log in</button><button class="btn btn-primary focus-demo">Focused</button><button class="btn is-disabled" disabled>Disabled</button><button class="btn btn-danger">Cancel batch</button><button class="btn btn-sm btn-primary">Small</button><button class="btn btn-xs btn-secondary">Extra small</button><a class="link" href="#">Text link</a></div>`)}
   ${sec('Pre-order button states on the batch page', `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
-    ${[['Logged out', '<a class="btn btn-primary btn-block">Log in to pre-order</a>', 'Returns you to this batch after login.'], ['Operator or admin', '<button class="btn btn-block is-disabled" disabled>Pre-order now</button>', 'Only buyers can place orders.'], ['Sold out', '<button class="btn btn-block b-soldout" disabled style="background:var(--ink-deep);color:var(--on-ink)">Sold out</button>', 'All 800 kg have been booked.'], ['Harvest date passed', '<button class="btn btn-block is-disabled" disabled>Orders closed</button>', 'Orders closed on 28 May 2027.']].map(([a, b, c]) => `<div style="display:grid;gap:8px"><span class="small muted">${a}</span>${b}<span class="small">${c}</span></div>`).join('')}</div>`)}
+    ${[['Logged out', '<a class="btn btn-primary btn-block">Log in to pre-order</a>', 'Returns you to this batch after login.'], ['Operator or admin', '<button class="btn btn-block is-disabled" disabled>Pre-order now</button>', 'Only buyers can place orders.'], ['Sold out', '<button class="btn btn-block b-soldout" disabled style="background:var(--fg);color:#fff">Sold out</button>', 'All 800 kg have been booked.'], ['Harvest date passed', '<button class="btn btn-block is-disabled" disabled>Orders closed</button>', 'Orders closed on 28 May 2027.']].map(([a, b, c]) => `<div style="display:grid;gap:8px"><span class="small muted">${a}</span>${b}<span class="small">${c}</span></div>`).join('')}</div>`)}
   ${sec('Fields', `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start"><label class="field"><span>Default</span><input class="input" placeholder="e.g. 01712-345678"></label><label class="field"><span>Focused</span><input class="input" style="outline:2px solid var(--focus);outline-offset:1px;border-color:var(--ink)" value="Mirpur 10"></label><label class="field has-error"><span>Error</span><input class="input" value="3"><span class="error-text">${ic('alert', 'i-sm')} At least 5 kg for this batch.</span></label><label class="field"><span>Read-only</span><input class="input" readonly value="nusrat.j@example.com"></label>
     <label class="field"><span>Select</span><select class="select"><option>Rajshahi</option></select></label><div class="field"><span>Quantity</span><div class="stepper"><button aria-label="Less">${ic('minus')}</button><input value="12" aria-label="kg"><button aria-label="More">${ic('plus')}</button></div></div><div class="field"><span>Segmented</span><div class="seg"><button aria-pressed="true">Buyer<small>Pre-order</small></button><button aria-pressed="false">Farmer group<small>Sell</small></button></div></div><div class="field"><span>Filter tabs</span><div class="tabs"><button aria-pressed="true">All</button><button>Open</button><button>Delivered</button></div></div></div>`)}
-  ${sec('Status badges: one colour per meaning, on every dashboard', `<div style="display:flex;gap:8px;flex-wrap:wrap">${['open', 'pending', 'confirmed', 'dispatched', 'delivered', 'cancelled', 'failed'].map(badge).join('')}<span class="badge b-soldout">Sold out</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">${['unpaid', 'paid', 'refund', 'VALID', 'FAILED', 'CANCELLED'].map(badge).join('')}<span class="badge b-role">Buyer</span><span class="badge b-role">Operator</span><span class="badge b-role">Admin</span></div>`)}
-  ${sec('Feedback: toasts (Sonner), dropdown, dialog', `<div style="display:grid;grid-template-columns:auto auto 1fr;gap:28px;align-items:start;background:var(--sunk);padding:28px">
+  ${sec('Status badges · one colour per meaning', `<div style="display:flex;gap:8px;flex-wrap:wrap">${['open', 'pending', 'confirmed', 'dispatched', 'delivered', 'cancelled', 'failed'].map(badge).join('')}<span class="badge b-soldout">Sold out</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">${['unpaid', 'paid', 'refund', 'VALID', 'FAILED', 'CANCELLED'].map(badge).join('')}<span class="badge b-role">Buyer</span><span class="badge b-role">Operator</span><span class="badge b-role">Admin</span></div>`)}
+  ${sec('Feedback · Sonner toasts, Base UI menu and dialog', `<div style="display:grid;grid-template-columns:auto auto 1fr;gap:28px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px">
     <div style="display:grid;gap:10px"><div class="toast ok"><span class="ico">${ic('check', 'i-sm')}</span><div><strong>Batch published</strong><p>Rajshahi Himsagar Mango is open for orders.</p></div></div><div class="toast err"><span class="ico">${ic('x', 'i-sm')}</span><div><strong>Can’t delete Himsagar Mango</strong><p>4 batches use this crop. Make it inactive instead.</p></div></div><div class="toast info"><span class="ico">${ic('truck', 'i-sm')}</span><div><strong>Batch marked dispatched</strong><p>23 buyers will see the new status.</p></div></div></div>
     <div class="menu"><div class="menu-head"><span class="avatar">NJ</span><div class="who"><strong>Nusrat Jahan</strong><span>nusrat.j@example.com</span><span class="badge b-role" style="width:max-content">Buyer</span></div></div><a href="#" class="hl">${ic('grid', 'i-sm')} Dashboard</a><a href="#">${ic('user', 'i-sm')} Profile</a><div class="sep"></div><button class="item">${ic('out', 'i-sm')} Log out</button></div>
     <div class="dialog"><span class="warn-ico">${ic('alert', 'i-lg')}</span><h2>Cancel this batch?</h2><p>Rajshahi Himsagar Mango has <b>20 paid orders (1,240 kg)</b>. Cancelling marks every one of them <b>Refund pending</b>, and buyers are told straight away. This can’t be undone.</p><label class="field"><span>Reason buyers will see</span><select class="select"><option>Storm damage before harvest</option></select></label><div class="acts"><button class="btn btn-ghost">Keep batch</button><button class="btn btn-danger">Cancel batch and refund</button></div></div></div>`)}
@@ -471,17 +470,44 @@ function components() {
   </div>`;
 }
 function foundations() {
-  const sw = (n, v, ink = '#38450f') => `<div style="display:grid;gap:6px"><div style="height:96px;background:${v};${v === '#f6f5f1' || v === '#ecebe7' ? 'box-shadow:inset 0 0 0 1px #d5d2c9' : ''};display:flex;align-items:flex-end;padding:10px;color:${ink};font-weight:600;font-size:13px">Aa</div><strong style="font-size:14px">${n}</strong><span class="small muted num">${v}</span></div>`;
-  return `<div style="padding:48px;display:grid;gap:56px">
-  <section style="display:grid;gap:18px"><h2 class="head">Colour</h2><p style="max-width:70ch">One bone ground, one olive ink for every word and every action, and one darker olive for the footer and sold-out. Photographs bring every other colour. Status colours are muted, differ in lightness as well as hue, and mean the same thing on every screen.</p>
-    <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:14px">${sw('Bone · ground', '#ecebe7')}${sw('Paper · raised', '#f6f5f1')}${sw('Sunk · recessed', '#e2e0d9')}${sw('Sunk 2 · hover', '#d5d2c9')}${sw('Olive · ink + action', '#38450f', '#ecebe7')}${sw('Olive deep', '#222a08', '#ecebe7')}${sw('Muted ink', '#59633a', '#ecebe7')}${sw('Focus ring', '#8a9a3c', '#222a08')}</div></section>
-  <section style="display:grid;gap:18px"><h2 class="head">Type</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
-    <div style="display:grid;gap:18px"><span class="small muted">Boska · display and headings · weight 400 and 500 · tracking −2%</span><p class="display" style="font-size:76px">Book the harvest</p><p class="head">Open for pre-order</p><p class="title">Rajshahi Himsagar Mango</p></div>
-    <div style="display:grid;gap:18px;align-content:start"><span class="small muted">Instrument Sans · text, interface, numbers · Hind Siliguri for Bangla and ৳</span><p class="lead">Reserve kilos straight from verified farmer groups. Lead · 20/29</p><p>Running text and controls, always in the full olive ink. Body · 16/24</p><p class="small">Meta, captions and table notes. Small · 13/19</p><p style="font-size:40px;font-weight:600;letter-spacing:-0.02em" class="num">৳1,51,800 · 2,418 kg</p></div></div></section>
-  <section style="display:grid;gap:18px"><h2 class="head">Space, shape, depth</h2><div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;align-items:start">
-    <div style="display:flex;gap:10px;align-items:flex-end">${[4, 8, 12, 16, 24, 32, 48, 64, 96, 144].map(s => `<div style="display:grid;gap:6px;justify-items:center"><div style="width:${Math.min(s, 64)}px;height:${s}px;background:#a9b17a"></div><span class="small num">${s}</span></div>`).join('')}</div>
-    <div style="display:grid;gap:10px"><div style="height:72px;background:var(--paper);display:grid;place-items:center" class="small">Radius 0 · everything square</div><div style="height:72px;background:var(--paper);display:grid;place-items:center" class="small">Avatars are the only circles</div></div>
-    <div style="display:grid;gap:10px"><div style="height:72px;background:var(--paper);display:grid;place-items:center" class="small">At rest: no shadow, a tone step</div><div style="height:72px;background:var(--paper);box-shadow:var(--float);display:grid;place-items:center" class="small">Floating: menus, dialogs, toasts</div></div></div></section></div>`;
+  const sw = (n, v, ink = '#0c0a09') => `<div style="display:grid;gap:6px"><div style="height:88px;border-radius:12px;background:${v};box-shadow:inset 0 0 0 1px rgba(12,10,9,.08);display:flex;align-items:flex-end;padding:10px;color:${ink};font-weight:600;font-size:13px">Aa</div><strong style="font-size:13.5px;font-weight:600">${n}</strong><span class="small muted num">${v}</span></div>`;
+  return `<div style="padding:56px;display:grid;gap:64px">
+  <section style="display:grid;gap:18px"><h2 class="head">Colour</h2><p class="muted" style="max-width:70ch">White ground, warm stone neutrals, and one fresh green for every action and active state. Photographs bring the rest. Status colours are soft tints with a matching ring, the shadcn/ui badge pattern.</p>
+    <div style="display:grid;grid-template-columns:repeat(9,1fr);gap:14px">${sw('Background', '#ffffff')}${sw('Surface', '#fafaf9')}${sw('Muted', '#f5f5f4')}${sw('Border', '#e7e5e4')}${sw('Foreground', '#0c0a09', '#fff')}${sw('Muted text', '#78716c', '#fff')}${sw('Brand', '#15803d', '#fff')}${sw('Brand hover', '#166534', '#fff')}${sw('Brand tint', '#f0fdf4', '#15803d')}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${['open', 'pending', 'confirmed', 'dispatched', 'delivered', 'cancelled', 'refund'].map(badge).join('')}</div></section>
+  <section style="display:grid;gap:18px"><h2 class="head">Type</h2><div style="display:grid;grid-template-columns:1.2fr 1fr;gap:56px">
+    <div style="display:grid;gap:14px"><span class="small muted">Geist · one family for everything · semibold headings at −4.5% tracking</span><p class="display" style="font-size:64px">Book the harvest</p><p class="head">Open for pre-order</p><p class="title">Rajshahi Himsagar Mango</p></div>
+    <div style="display:grid;gap:14px;align-content:start"><span class="small muted">Hind Siliguri fills in Bangla and ৳ · tabular figures for prices</span><p class="lead">Reserve kilos straight from verified farmer groups. Lead 18/29</p><p>Running text and controls. Body 15/23</p><p class="small muted">Meta, captions and table notes. Small 13/20</p><p style="font-size:36px;font-weight:650;letter-spacing:-0.04em" class="num">৳1,51,800 · 2,418 kg</p><p class="small" style="font-size:22px">জ্যৈষ্ঠ মাসের আম</p></div></div></section>
+  <section style="display:grid;gap:18px"><h2 class="head">Space, radius, depth</h2><div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;align-items:start">
+    <div style="display:flex;gap:10px;align-items:flex-end">${[4, 8, 12, 16, 24, 32, 48, 64, 96, 128].map(s => `<div style="display:grid;gap:6px;justify-items:center"><div style="width:${Math.min(s, 56)}px;height:${s}px;border-radius:4px;background:#bbf7d0"></div><span class="small num muted">${s}</span></div>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${[['8', 'Buttons, inputs'], ['12', 'Panels, stats'], ['20', 'Cards, hero']].map(([r, l]) => `<div style="height:96px;border:1px solid var(--border);border-radius:${r}px;display:grid;place-items:center;text-align:center" class="small"><span><b style="font-size:18px">${r}px</b><br><span class="muted">${l}</span></span></div>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${[['var(--sh-1)', 'Rest'], ['var(--sh-2)', 'Hover'], ['var(--float)', 'Floating']].map(([s, l]) => `<div style="height:96px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:${s};display:grid;place-items:center" class="small">${l}</div>`).join('')}</div></div></section></div>`;
+}
+function cmdkPalette() {
+  const g = (h, items) => `<div class="cmdk-group"><div class="cmdk-h">${h}</div>${items}</div>`;
+  const it = (img, t, s, k, on) => `<div class="cmdk-item ${on ? 'on' : ''}">${img.startsWith('<') ? `<span class="cmdk-ico">${img}</span>` : `<img src="${img}" alt="">`}<div><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div>${k ? `<kbd>${k}</kbd>` : ''}</div>`;
+  return `<div style="position:relative;height:900px;overflow:hidden">${home()}<div class="overlay" style="place-items:start center;padding-top:120px"><div class="cmdk">
+    <div class="cmdk-input">${ic('search')}<input value="mang" aria-label="Search"><kbd>Esc</kbd></div>
+    <div class="cmdk-list">${g('Harvest batches', it(IMG.mangoGreen, 'Rajshahi Himsagar Mango, early harvest', 'Barind Mango Growers · ৳120/kg · 760 kg left', '', true) + it(IMG.mangoRipe, 'Chapainawabganj Langra, tree-ripened', 'Shibganj Krishi Samabay · ৳110/kg', '') + it(IMG.ashwina, 'Rajshahi Ashwina, late season', 'Opens 1 Aug', ''))}
+      ${g('Crops', it(ic('leaf'), 'Mango', '6 open batches', '') + it(ic('leaf'), 'Mangosteen', 'No open batches', ''))}
+      ${g('Go to', it(ic('pkg'), 'My orders', '', 'G O') + it(ic('msg'), 'Ask the harvest assistant about mango', '', '↵'))}</div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span><span style="margin-left:auto">cmdk</span></div></div></div></div>`;
+}
+function libraryMap() {
+  const L = [
+    ['shadcn/ui on Base UI', 'Base of every control', 'Button, Input, Select, Tabs, Dialog, Dropdown menu, Table, Badge, Card, Sidebar, Chart (Recharts), Form with react-hook-form + zod'],
+    ['Magic UI', 'Home page motion', 'Animated shiny text (season pill), Dot pattern (hero ground), Marquee (crop strip), Bento grid (how it works), Border beam (now-harvesting card), Number ticker (farmer facts)'],
+    ['Aceternity UI', 'One accent, used once', 'Grid background with spotlight on the farmer call-to-action'],
+    ['Smooth UI', 'Small interactions', 'Stepper press, card lift, image zoom on hover'],
+    ['Cult UI', 'Assistant page', 'Typewriter reply and the "thinking" dots in the harvest assistant'],
+    ['Sonner', 'Every toast', 'Order placed, batch published, payment failed, crop in use'],
+    ['Vaul', 'Phone bottom sheets', 'Filters sheet, pre-order sheet (drag to dismiss)'],
+    ['cmdk', 'Search anywhere (⌘K)', 'Batches, crops and dashboard pages in one palette'],
+    ['NumberFlow', 'Changing numbers', 'Live order total on the pre-order form, kg left on a batch, dashboard stats'],
+    ['Motion', 'Page and section entrances', 'Hero text rise, staggered cards, hero photo crossfade'],
+  ];
+  return `<div style="padding:56px;display:grid;gap:28px"><div><h2 class="head">Where each library is used</h2><p class="muted" style="margin-top:6px;max-width:72ch">shadcn/ui is the base. The visual libraries add a few signature moments on public pages only; dashboards stay plain shadcn. Not used: 8bitcn (pixel style doesn’t fit), Park UI (Ark-based, would duplicate Base UI), Planes, Craftwork, Spell, Beautiful UI, RareUI, 21st.dev (browsed for patterns; nothing extra installed).</p></div>
+    <div class="panel"><table class="tbl"><thead><tr><th>Library</th><th>Role</th><th>Components on the board</th></tr></thead><tbody>${L.map(([a, b, c]) => `<tr><td><strong>${a}</strong></td><td class="muted">${b}</td><td>${c}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
 function mobileMenu() {
   return `<div style="position:relative;height:844px">${nav('Home')}<div class="mnav"><a href="#" aria-current="page">Home ${ic('right')}</a><a href="#">Harvest batches ${ic('right')}</a><a href="#">Harvest assistant ${ic('right')}</a><a href="#">About ${ic('right')}</a><div class="acts"><a class="btn btn-primary btn-block" href="#">Register</a><a class="btn btn-secondary btn-block" href="#">Log in</a></div></div></div>`;

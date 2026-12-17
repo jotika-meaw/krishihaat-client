@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KrishiHaat UI design v1</title>
+<title>KrishiHaat UI design v2</title>
 <meta name="claude:search" content="A Figma-style design board of high-fidelity UI mockups for a farm-to-home harvest pre-order marketplace. Shows the public site, buyer, operator and admin dashboards at desktop, tablet and phone widths, plus design tokens, components and states, on a dark canvas with zoom controls.">
 <link rel="stylesheet" href="kh.css">
 <link rel="stylesheet" href="pages.css">
 <style>
-  html, body { margin: 0; height: 100%; background: #1f1f1d; color: #e8e6df; font: 14px/1.4 "Instrument Sans", system-ui, sans-serif; }
+  html, body { margin: 0; height: 100%; background: #1f1f1d; color: #e8e6df; font: 14px/1.4 "Geist", system-ui, sans-serif; }
   .app { display: grid; grid-template-columns: 248px 1fr; grid-template-rows: 52px 1fr; height: 100vh; }
   .top { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #2a2a27; border-bottom: 1px solid #383834; }
   .top b { font-weight: 600; } .top .sp { flex: 1; }
@@ -28,13 +28,15 @@
   .frame-name { font-size: 22px; color: #a5a399; }
   .frame-name b { color: #e8e6df; font-weight: 600; }
   .frame { position: relative; overflow: hidden; box-shadow: 0 0 0 1px #3d3d38; }
-  .cover { width: 1440px; height: 900px; background: #38450f; color: #ecebe7; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
-  .cover .l { padding: 72px; display: flex; flex-direction: column; justify-content: space-between; }
-  .cover h2 { font-family: Boska, serif; font-weight: 400; font-size: 120px; line-height: .9; letter-spacing: -0.04em; margin: 0; }
-  .cover p { font-size: 22px; max-width: 34ch; margin: 24px 0 0; }
-  .cover dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; font-size: 17px; margin: 0; }
-  .cover dt { color: #b9bf9b; } .cover dd { margin: 0; }
-  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .cover { width: 1440px; height: 900px; background: #fff; color: #0c0a09; position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; font-family: Geist, system-ui, sans-serif; }
+  .cover .dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(12,10,9,.13) 1px, transparent 1.2px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(ellipse 50% 60% at 25% 45%, #000, transparent 75%); }
+  .cover .l { position: relative; padding: 72px; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .pill { display: inline-flex; height: 32px; align-items: center; padding: 0 14px; border: 1px solid #e7e5e4; border-radius: 99px; font-size: 14px; color: #78716c; background: #fff; }
+  .cover h2 { font-weight: 600; font-size: 92px; line-height: 1; letter-spacing: -0.05em; margin: 28px 0 0; }
+  .cover p { font-size: 20px; max-width: 40ch; margin: 24px 0 0; color: #44403c; }
+  .cover dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 28px; font-size: 15px; margin: 0; }
+  .cover dt { color: #78716c; } .cover dd { margin: 0; }
+  .cover .r { padding: 16px; } .cover .r img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; }
   .note { width: 560px; background: #fff4b8; color: #2b2a20; padding: 28px 30px; font-size: 19px; line-height: 1.5; }
   .note h3 { margin: 0 0 12px; font-size: 22px; }
   .note ul { margin: 0; padding-left: 20px; } .note li { margin-bottom: 8px; }
@@ -42,7 +44,7 @@
 </head>
 <body>
 <div class="app">
-  <div class="top"><b>KrishiHaat</b><span style="color:#a5a399">/ UI design v1, for approval</span><span class="sp"></span>
+  <div class="top"><b>KrishiHaat</b><span style="color:#a5a399">/ UI design v2, for approval</span><span class="sp"></span>
     <span style="color:#a5a399">Zoom</span><button data-z="0.2">20%</button><button data-z="0.33" aria-pressed="true">33%</button><button data-z="0.5">50%</button><button data-z="1">100%</button></div>
   <nav class="layers" id="layers" aria-label="Pages"></nav>
   <main class="canvas" id="canvas"><div class="zoomer" id="zoomer"></div></main>
@@ -52,12 +54,13 @@
 const F = (name, w, html, h) => ({ name, w, html, h });
 const GROUPS = [
   ['cover', 'Cover and decisions', null, [
-    { raw: `<div class="cover"><div class="l"><div style="display:flex;align-items:center;gap:12px;font-family:Boska,serif;font-size:30px;--mark-ink:#38450f;color:#ecebe7"><span style="width:36px;height:36px;display:block">${MARK}</span>KrishiHaat</div><div><h2>Book the harvest before it’s picked</h2><p>UI design v1 for the farm-to-home harvest pre-order platform. Public site, three dashboards and every shared state.</p></div>
-      <dl><dt>Direction</dt><dd>Split stage: one photograph holds still while the facts scroll beside it</dd><dt>Palette</dt><dd>Olive ink on bone paper; photographs bring every other colour</dd><dt>Type</dt><dd>Boska for headings, Instrument Sans for everything you read and use</dd><dt>Shape</dt><dd>Square corners, no shadows at rest, tone steps between surfaces</dd></dl></div><img src="${IMG.paddy}" alt=""></div>`, name: 'Cover', w: 1440 },
-    { raw: `<div class="note"><h3>What I need you to approve</h3><ul><li>The olive-on-bone palette and square, flat style</li><li>Boska + Instrument Sans type pairing</li><li>Home: split hero with a live “Now harvesting” photo bar, the order-slip “How it works”, and a harvest calendar as the extra section</li><li>Batch details as a split page with the order form in place</li><li>Dashboard layout and status colours</li><li>Library picks (in DESIGN.md): shadcn/ui on Base UI, Sonner, Base UI Drawer in place of Vaul, cmdk, NumberFlow, Motion, Recharts</li></ul></div>`, name: 'Sticky note', w: 560 },
+    { raw: `<div class="cover"><div class="dots"></div><div class="l"><div class="kh" style="background:none"><span class="logo" style="font-size:24px">${MARK}KrishiHaat</span></div><div><span class="pill">UI design v2 · modern minimal</span><h2>Book the harvest before it’s picked</h2><p>Farm-to-home harvest pre-orders. Public site, three dashboards and every shared state, built on shadcn/ui with Magic UI and Aceternity accents.</p></div>
+      <dl><dt>Style</dt><dd>White ground, warm stone neutrals, one fresh green</dd><dt>Type</dt><dd>Geist for everything; Hind Siliguri for Bangla</dd><dt>Shape</dt><dd>8 / 12 / 20 px radius, soft borders, shadows only on hover and floating layers</dd><dt>Libraries</dt><dd>shadcn/ui on Base UI, Magic UI, Aceternity, Sonner, Vaul, cmdk, NumberFlow, Motion</dd></dl></div>
+      <div class="r"><img src="assets/rajshahi-mango-in-the-garden.jpg" alt=""></div></div>`, name: 'Cover', w: 1440 },
+    { raw: `<div class="note"><h3>What I need you to approve</h3><ul><li>The modern minimal look: white, stone neutrals, one green, Geist</li><li>Home: centred hero over a dot pattern, wide photo with a live “Now harvesting” card, crop marquee, bento “How it works”, harvest calendar as the extra section, dark farmer call-to-action</li><li>Batch details with gallery left and price, stock and order form right</li><li>Dashboards: plain shadcn sidebar, stat cards, tables, one Recharts chart</li><li>Library map (last frame of Foundations): where each library from your list is used, and which ones I left out</li></ul></div>`, name: 'Sticky note', w: 560 },
   ]],
-  ['foundations', 'Foundations', 'Tokens that become the Tailwind theme.', [F('Colour, type, space', 1440, foundations()), F('Components and states', 1440, components())]],
-  ['public', 'Public site · desktop 1440', 'Navbar + page + footer. The navbar is sticky and marks the active route.', [F('Home', 1440, home()), F('Harvest batches', 1440, batches()), F('Batch details', 1440, detail()), F('Batch details · pre-order form', 1440, detail('order'))]],
+  ['foundations', 'Foundations', 'Tokens that become the Tailwind theme.', [F('Colour, type, space', 1440, foundations()), F('Components and states', 1440, components()), F('Library map', 1440, libraryMap())]],
+  ['public', 'Public site · desktop 1440', 'Navbar + page + footer. The navbar is sticky and marks the active route.', [F('Home', 1440, home()), F('Harvest batches', 1440, batches()), F('Batch details', 1440, detail()), F('Batch details · pre-order form', 1440, detail('order')), F('Search · ⌘K command palette (cmdk)', 1440, cmdkPalette())]],
   ['public2', 'Public site · desktop 1440 (continued)', null, [F('About and how it works', 1440, about()), F('Login (wrong password)', 1440, auth('login')), F('Register (farmer group)', 1440, auth('register')), F('Harvest assistant (Gemini)', 1440, assistant())]],
   ['tablet', 'Tablet · 768', 'Same components; the grid drops to two cards and the hero stacks.', [F('Home', 768, home()), F('Harvest batches', 768, batches()), F('Batch details', 768, detail()), F('Buyer · my orders', 768, userOrders())]],
   ['mobile', 'Phone · 390', 'One card per row, hamburger menu, filters and pre-order in bottom sheets.', [F('Home', 390, home()), F('Menu open', 390, mobileMenu(), 844), F('Batches', 390, batches()), F('Filters sheet', 390, mobileFilters(), 844), F('Batch details', 390, detail()), F('Pre-order sheet', 390, mobileOrderSheet(), 844), F('Buyer · my orders (cards)', 390, userOrders()), F('Admin overview', 390, adminOverview())]],
@@ -76,8 +79,9 @@ document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => setZ(b.data
 
 /* live bits: hero crossfade, calendar month picker, quantity stepper */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('[data-fade]').forEach(box => { const imgs = [...box.querySelectorAll('img')], bar = box.querySelector('.bar'); let i = 0;
+document.querySelectorAll('[data-fade]').forEach(box => { const imgs = [...box.querySelectorAll('img')], bar = box.parentElement.querySelector('.bar'); let i = 0;
   if (!reduce) setInterval(() => { if (document.hidden) return; imgs[i].classList.remove('on'); i = (i + 1) % imgs.length; imgs[i].classList.add('on'); bar.innerHTML = imgs[i].dataset.bar; }, 5600); });
+document.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count; if (reduce || !to) return; let t0; const step = t => { t0 ??= t; const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
 const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 document.querySelectorAll('.cal').forEach(cal => { const pick = m => { cal.querySelectorAll('[data-month]').forEach(b => b.setAttribute('aria-pressed', b.dataset.month == m));
   const names = []; cal.querySelectorAll('.cal-row').forEach(r => { const [a, b] = r.dataset.m.split(',').map(Number); const on = (m >= a && m <= b) || (m + 12 >= a && m + 12 <= b); r.classList.toggle('dim', !on); if (on) names.push(r.querySelector('.name').textContent.trim()); });
