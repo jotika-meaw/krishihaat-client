@@ -11,7 +11,7 @@ export function StatCard({ label, value, hint, unit, currency, loading }: { labe
       {loading || value === undefined ? (
         <Skeleton className="mt-3 h-8 w-24" />
       ) : (
-        <p className="mt-2 text-3xl font-semibold tracking-tighter tabular-nums">
+        <p className="mt-2 text-2xl font-semibold tracking-tighter whitespace-nowrap tabular-nums sm:text-3xl">
           {currency && "৳"}
           <NumberFlow value={value} locales="en-IN" />
           {unit && <small className="ml-1 text-base font-medium tracking-normal text-muted-foreground">{unit}</small>}
