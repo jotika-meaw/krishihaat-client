@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static design board from Phase 1, not app code.
+    "design/**",
   ]),
 ]);
 
