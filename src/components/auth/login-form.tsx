@@ -15,6 +15,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { signIn } from "@/lib/auth-client"
 import { dashboardPath } from "@/lib/constants"
+import { safeRedirect } from "@/lib/safe-redirect"
 
 const loginSchema = z.object({
   email: z
@@ -26,6 +27,46 @@ const loginSchema = z.object({
 })
 
 type LoginValues = z.infer<typeof loginSchema>
+
+type SignInErrorLike = {
+  status?: number | string
+  statusText?: string
+  message?: string | null
+  code?: string | null
+}
+
+function loginErrorMessage(error: unknown): string {
+  const err = (typeof error === "object" && error !== null ? error : {}) as SignInErrorLike
+  const status = typeof err.status === "string" ? Number(err.status) : err.status
+  const code = err.code ?? ""
+  const codeUpper = code.toUpperCase()
+  const message = (typeof error === "string" ? error : err.message) ?? ""
+  const statusText = err.statusText ?? ""
+  const combined = `${code} ${message} ${statusText}`.toLowerCase().replace(/[_-]+/g, " ")
+  if (
+    status === 429 ||
+    codeUpper.includes("TOO_MANY") ||
+    codeUpper.includes("RATE_LIMIT") ||
+    statusText.toLowerCase().includes("too many requests") ||
+    combined.includes("rate limit")
+  ) {
+    return "Too many attempts. Please wait a minute and try again."
+  }
+  if (
+    status === 401 ||
+    codeUpper.includes("INVALID_EMAIL_OR_PASSWORD") ||
+    codeUpper.includes("INVALID_CREDENTIAL") ||
+    codeUpper.includes("INVALID_EMAIL") ||
+    codeUpper.includes("INVALID_PASSWORD") ||
+    codeUpper.includes("UNAUTHORIZED") ||
+    /invalid (email|credential|password)|incorrect (email|password|credentials)|wrong password/.test(combined)
+  ) {
+    return "Email or password is incorrect"
+  }
+  if (message) return message
+  if (statusText) return statusText
+  return "Could not log in. Please try again."
+}
 
 export function LoginForm({ redirectTo }: { redirectTo?: string }) {
   const router = useRouter()
@@ -41,17 +82,19 @@ export function LoginForm({ redirectTo }: { redirectTo?: string }) {
     try {
       const { data, error } = await signIn.email({ email: values.email, password: values.password })
       if (error) {
-        setServerError("Email or password is incorrect")
-        toast.error("Email or password is incorrect")
+        const message = loginErrorMessage(error)
+        setServerError(message)
+        toast.error(message)
         return
       }
       toast.success("Welcome back")
       const role = (data?.user as { role?: string } | undefined)?.role
-      router.push(redirectTo ?? dashboardPath(role))
+      router.push(safeRedirect(redirectTo, dashboardPath(role)))
       router.refresh()
-    } catch {
-      setServerError("Email or password is incorrect")
-      toast.error("Email or password is incorrect")
+    } catch (error) {
+      const message = loginErrorMessage(error)
+      setServerError(message)
+      toast.error(message)
     }
   }
 
@@ -63,7 +106,7 @@ export function LoginForm({ redirectTo }: { redirectTo?: string }) {
         <p className="mt-1.5 text-muted-foreground">Log in to pre-order, track deliveries or manage your batches.</p>
       </div>
 
-      <GoogleButton label="Continue with Google" callbackURL={redirectTo ?? "/dashboard"} />
+      <GoogleButton label="Continue with Google" callbackURL={safeRedirect(redirectTo, "/dashboard")} />
 
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-xs text-muted-foreground" aria-hidden="true">
         <span className="h-px bg-border" />

@@ -45,6 +45,16 @@ export const auth = betterAuth({
           return { data: { ...user, role, isVerified: false, farmName: role === "operator" ? (user as { farmName?: string }).farmName : undefined } }
         },
       },
+      update: {
+        // Profile changes go through the Express API; never let /update-user change these.
+        before: async (user) => {
+          const rest = { ...user } as Record<string, unknown>
+          delete rest.role
+          delete rest.isVerified
+          delete rest.email
+          return { data: rest }
+        },
+      },
     },
   },
   plugins: [

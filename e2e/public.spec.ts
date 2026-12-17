@@ -130,9 +130,7 @@ test.describe("public pages", () => {
     await expect(page.getByRole("link", { name: /Back to home/ })).toHaveAttribute("href", "/");
   });
 
-  // APP BUG: src/app/(public)/batches/[id]/page.tsx renders the 404 UI for a bad id but with HTTP 200 (soft-404); /nope correctly returns 404.
   test("unknown batch id returns a real 404 HTTP status", async ({ page }) => {
-    test.fixme(true, "soft-404: bad batch id returns HTTP 200 instead of 404");
     const response = await page.goto("/batches/this-batch-does-not-exist");
     expect(response?.status()).toBe(404);
   });
