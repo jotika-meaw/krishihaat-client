@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { Lock, Scale, Search, Truck } from "lucide-react"
+import { GATEWAY_NAME, PAY_METHODS_LONG } from "@/lib/payment-gateway"
 
 const STEPS = [
   {
@@ -17,7 +18,7 @@ const STEPS = [
   {
     icon: Lock,
     title: "Pay securely",
-    text: "bKash, Nagad, Rocket or card through SSLCommerz. Kilos are held once it clears.",
+    text: `${PAY_METHODS_LONG} through ${GATEWAY_NAME}. Kilos are held once it clears.`,
     chip: "Payment verified",
   },
   {

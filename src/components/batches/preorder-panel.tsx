@@ -19,6 +19,7 @@ import { useSession } from "@/lib/auth-client"
 import { DISTRICTS } from "@/lib/constants"
 import { formatDate, kg, tk } from "@/lib/format"
 import { authApi } from "@/lib/use-api"
+import { GATEWAY_NAME, PAY_METHODS } from "@/lib/payment-gateway"
 import type { Batch } from "@/types"
 import { cn } from "cn"
 
@@ -103,7 +104,7 @@ function PreorderForm({
         },
       })
       toast.success("Order placed — taking you to payment")
-      // Full-page redirect to the SSLCommerz gateway is intentional here.
+      // Full-page redirect to the payment gateway (SSLCommerz or Stripe Checkout) is intentional here.
       // eslint-disable-next-line react-hooks/immutability
       window.location.href = data.gatewayUrl
     } catch (e) {
@@ -280,7 +281,7 @@ function PreorderForm({
         </Button>
         <p className={noteCls}>
           <Lock aria-hidden className="mt-0.5 size-3.5 shrink-0" />
-          You’ll pay on SSLCommerz with bKash, Nagad or card. Your kilos are held only after the payment is confirmed.
+          You’ll pay on {GATEWAY_NAME} with {PAY_METHODS}. Your kilos are held only after the payment is confirmed.
         </p>
       </div>
     </form>
@@ -357,7 +358,7 @@ export function PreorderPanel({ batch }: { batch: Batch }) {
         </Link>
         <p className={noteCls}>
           <Lock aria-hidden className="mt-0.5 size-3.5 shrink-0" />
-          Pay with bKash, Nagad or card through SSLCommerz. If the harvest fails, every paid order is refunded.
+          Pay with {PAY_METHODS} through {GATEWAY_NAME}. If the harvest fails, every paid order is refunded.
         </p>
       </div>
     )
@@ -388,7 +389,7 @@ export function PreorderPanel({ batch }: { batch: Batch }) {
         </Button>
         <p className={noteCls}>
           <Lock aria-hidden className="mt-0.5 size-3.5 shrink-0" />
-          Pay with bKash, Nagad or card through SSLCommerz. If the harvest fails, every paid order is refunded.
+          Pay with {PAY_METHODS} through {GATEWAY_NAME}. If the harvest fails, every paid order is refunded.
         </p>
       </div>
 

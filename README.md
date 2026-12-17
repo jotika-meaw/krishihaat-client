@@ -112,6 +112,7 @@ Server-side only (never prefixed with `NEXT_PUBLIC_`):
 | `BETTER_AUTH_TRUSTED_ORIGINS` | Allowed browser origins for auth requests |
 | `DATABASE_URL` | MongoDB connection string for BetterAuth (database `krishihaat`, same as the API) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in credentials |
+| `NEXT_PUBLIC_PAYMENT_PROVIDER` | `sslcommerz` (default) or `stripe`; must match the API's `PAYMENT_PROVIDER`. Only changes which gateway the payment text names |
 | `ALLOW_LOCAL_IMAGES` | Local development only: lets next/image load seed photos from `http://localhost` |
 
 Secrets for MongoDB, BetterAuth, SSLCommerz and Gemini live only on the server, except the BetterAuth and database values above, which this app needs because BetterAuth runs in the Next.js client.

@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { buttonVariants } from "@/components/ui/button"
+import { PAYMENTS_BY } from "@/lib/payment-gateway"
 import { Logo } from "./logo"
 
 const X_LOGO = (
@@ -72,7 +73,7 @@ export function Footer() {
               </a>
             ))}
           </div>
-          <span>Payments by SSLCommerz · bKash · Nagad · Visa</span>
+          <span>{PAYMENTS_BY}</span>
         </div>
         <p className="pb-6 text-xs text-white/45">
           Photographs from Wikimedia Commons, Flickr and the WordPress Photo Directory (CC0, CC BY, CC BY-SA).

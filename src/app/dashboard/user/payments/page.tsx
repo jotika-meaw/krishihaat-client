@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { EmptyState } from "@/components/shared/empty-state"
 import { PageHeader } from "@/components/shared/page-header"
 import { tk } from "@/lib/format"
+import { GATEWAY_NAME, PAY_METHODS } from "@/lib/payment-gateway"
 import { useAuthQuery } from "@/lib/use-api"
 import type { Payment } from "@/types"
 
@@ -19,7 +20,7 @@ export default function PaymentHistoryPage() {
     <>
       <PageHeader
         title="Payment history"
-        description="Every attempt to pay through SSLCommerz, including the ones that did not go through."
+        description={`Every attempt to pay through ${GATEWAY_NAME}, including the ones that did not go through.`}
       />
 
       <section className="overflow-hidden rounded-[12px] border bg-card shadow-xs" aria-label="Payment history">
@@ -55,7 +56,7 @@ export default function PaymentHistoryPage() {
         ) : (
           <EmptyState
             title="No payments yet"
-            description="When you pay for a pre-order through SSLCommerz with bKash, Nagad or a card, it will appear here."
+            description={`When you pay for a pre-order through ${GATEWAY_NAME} with ${PAY_METHODS}, it will appear here.`}
             action={
               <Link href="/batches" className={buttonVariants()}>
                 Browse harvests

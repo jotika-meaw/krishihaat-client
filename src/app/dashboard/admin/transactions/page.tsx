@@ -11,6 +11,7 @@ import { StatusBadge } from "@/components/shared/status-badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { formatDate, tk } from "@/lib/format"
+import { GATEWAY_NAME } from "@/lib/payment-gateway"
 import { useAuthQuery } from "@/lib/use-api"
 import type { PageMeta, Payment } from "@/types"
 
@@ -46,11 +47,11 @@ export default function AdminTransactionsPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Transactions" description="Every SSLCommerz attempt, valid or not." />
+      <PageHeader title="Transactions" description={`Every ${GATEWAY_NAME} attempt, valid or not.`} />
 
       <StatGrid>
         <StatCard label="Total valid revenue" value={meta?.totalValidRevenue} currency hint="Across all valid payments" loading={q.loading} />
-        <StatCard label="Transactions" value={meta?.total} hint="Every SSLCommerz attempt" loading={q.loading} />
+        <StatCard label="Transactions" value={meta?.total} hint={`Every ${GATEWAY_NAME} attempt`} loading={q.loading} />
       </StatGrid>
 
       <FilterTabs label="Filter transactions by status" value={status} onChange={changeStatus} tabs={TABS} />

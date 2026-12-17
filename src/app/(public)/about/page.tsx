@@ -3,17 +3,18 @@ import Link from "next/link"
 import { ArrowRight, Check, ChevronDown } from "lucide-react"
 import type { Metadata } from "next"
 import { buttonVariants } from "@/components/ui/button"
+import { GATEWAY_NAME, PAY_METHODS_LONG } from "@/lib/payment-gateway"
 
 export const metadata: Metadata = {
   title: "About KrishiHaat",
   description:
-    "KrishiHaat lets verified farmer groups across Bangladesh sell an upcoming harvest directly — buyers pre-order by the kilo and pay upfront through SSLCommerz.",
+    `KrishiHaat lets verified farmer groups across Bangladesh sell an upcoming harvest directly — buyers pre-order by the kilo and pay upfront through ${GATEWAY_NAME}.`,
 }
 
 const BUYER_TICKS = [
   "Browse open batches and see exactly how many kilos are left.",
   "Pre-order whole kilos, from the batch’s minimum.",
-  "Pay with bKash, Nagad, Rocket or card through SSLCommerz.",
+  `Pay with ${PAY_METHODS_LONG} through ${GATEWAY_NAME}.`,
   "Follow your order from confirmed to dispatched to delivered.",
 ]
 
@@ -27,7 +28,7 @@ const FARMER_TICKS = [
 const FAQS = [
   {
     q: "When am I charged?",
-    a: "When you place the pre-order. Your kilos are only held once SSLCommerz confirms the payment — bKash, Nagad, Rocket or card, all in one place.",
+    a: `When you place the pre-order. Your kilos are only held once ${GATEWAY_NAME} confirms the payment — ${PAY_METHODS_LONG}, all in one place.`,
   },
   {
     q: "What if the harvest fails?",

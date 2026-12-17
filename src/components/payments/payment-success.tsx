@@ -8,6 +8,7 @@ import { ReceiptCard } from "@/components/payments/receipt-card"
 import { buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { formatDate, kg, tk } from "@/lib/format"
+import { GATEWAY_NAME } from "@/lib/payment-gateway"
 import { useAuthQuery } from "@/lib/use-api"
 import type { Order } from "@/types"
 
@@ -82,7 +83,7 @@ export function PaymentSuccess({ tranId, soldOut = false }: { tranId?: string; s
         variant="failed"
         icon={<X />}
         title="We couldn't find that payment"
-        description="We couldn't load your order just now. If SSLCommerz confirmed the payment, it will appear in your orders in a moment."
+        description={`We couldn't load your order just now. If ${GATEWAY_NAME} confirmed the payment, it will appear in your orders in a moment.`}
         lines={[{ label: "Transaction ID", value: tranId }]}
         actions={
           <>
